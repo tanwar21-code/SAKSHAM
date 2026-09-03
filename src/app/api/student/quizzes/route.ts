@@ -18,11 +18,15 @@ export async function GET() {
        FROM quizzes q
        JOIN disasters d ON d.id = q.disaster_id
        WHERE q.is_published = true
-          OR EXISTS (
-            SELECT 1 FROM quiz_assignments qa
-            JOIN student_classes sc ON sc.class_id = qa.class_id AND sc.student_id = $1 AND sc.is_current = true
-            WHERE qa.quiz_id = q.id AND qa.is_active = true
-          )
+           OR EXISTS (
+                SELECT 1 FROM quiz_assignments qa
+                WHERE qa.quiz_id = q.id AND qa.is_active = true
+                  AND (
+                    qa.assigned_to_all = true
+                    OR qa.student_id = $1
+                    OR EXISTS (SELECT 1 FROM student_classes sc WHERE sc.class_id = qa.class_id AND sc.student_id = $1 AND sc.is_current = true)
+                  )
+              )
        ORDER BY d.name ASC, q.title ASC`,
       [session.userId]
     );

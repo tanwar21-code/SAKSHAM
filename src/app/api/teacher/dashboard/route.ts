@@ -9,47 +9,22 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Get teacher's classes with readiness summary
-    let classes: Record<string, unknown>[] = [];
-    try {
-      classes = await query(
-        `SELECT crs.* FROM class_readiness_summary crs
-         JOIN teacher_classes tc ON tc.class_id = crs.class_id
-         WHERE tc.teacher_id = $1`,
-        [session.userId]
-      );
-    } catch {
-      classes = await query(
-        `SELECT c.id as class_id, c.institution_id, c.class_name, c.section,
-                COUNT(DISTINCT sc.student_id) as student_count,
-                COALESCE(AVG(rs.overall_score), 0) as average_readiness
-         FROM classes c
-         JOIN teacher_classes tc ON tc.class_id = c.id
-         LEFT JOIN student_classes sc ON sc.class_id = c.id AND sc.is_current = true
-         LEFT JOIN readiness_scores rs ON rs.student_id = sc.student_id
-         WHERE tc.teacher_id = $1
-         GROUP BY c.id, c.institution_id, c.class_name, c.section`,
-        [session.userId]
-      );
-    }
+    // Classes removed — provide empty array (students used elsewhere)
+    const classes: Record<string, unknown>[] = [];
 
-    // Get all students in teacher's classes
+    // Get all students in teacher's institution
     const totalStudents = await query<Record<string, unknown>>(
-      `SELECT COUNT(DISTINCT sc.student_id) as count
-       FROM student_classes sc
-       JOIN teacher_classes tc ON tc.class_id = sc.class_id
-       WHERE tc.teacher_id = $1 AND sc.is_current = true`,
-      [session.userId]
+      `SELECT COUNT(*) as count FROM students WHERE institution_id = $1`,
+      [session.institutionId]
     );
 
-    // Get average readiness
+    // Get average readiness across the institution
     const avgReadiness = await query<Record<string, unknown>>(
       `SELECT COALESCE(AVG(rs.overall_score), 0) as avg_score
        FROM readiness_scores rs
-       JOIN student_classes sc ON sc.student_id = rs.student_id AND sc.is_current = true
-       JOIN teacher_classes tc ON tc.class_id = sc.class_id
-       WHERE tc.teacher_id = $1`,
-      [session.userId]
+       JOIN students s ON s.id = rs.student_id
+       WHERE s.institution_id = $1`,
+      [session.institutionId]
     );
 
     // Recent activity
@@ -58,12 +33,10 @@ export async function GET() {
        FROM quiz_attempts qa
        JOIN students s ON s.id = qa.student_id
        JOIN quizzes q ON q.id = qa.quiz_id
-       JOIN student_classes sc ON sc.student_id = s.id AND sc.is_current = true
-       JOIN teacher_classes tc ON tc.class_id = sc.class_id
-       WHERE tc.teacher_id = $1
+       WHERE s.institution_id = $1
        ORDER BY qa.completed_at DESC
        LIMIT 10`,
-      [session.userId]
+      [session.institutionId]
     );
 
     // Get quizzes and scenarios created by this teacher
@@ -92,22 +65,18 @@ export async function GET() {
        JOIN quizzes q ON q.id = qa.quiz_id
        JOIN disasters d ON d.id = q.disaster_id
        JOIN students s ON s.id = qa.student_id
-       JOIN student_classes sc ON sc.student_id = s.id AND sc.is_current = true
-       JOIN teacher_classes tc ON tc.class_id = sc.class_id
-       WHERE tc.teacher_id = $1
+       WHERE s.institution_id = $1
        GROUP BY d.id, d.name
        ORDER BY avg_score DESC`,
-      [session.userId]
+      [session.institutionId]
     );
 
     const needsImprovement = await query<Record<string, unknown>>(
-      `SELECT COUNT(DISTINCT s.id) as count
+      `SELECT COUNT(s.id) as count
        FROM students s
-       JOIN student_classes sc ON sc.student_id = s.id AND sc.is_current = true
-       JOIN teacher_classes tc ON tc.class_id = sc.class_id
        LEFT JOIN readiness_scores rs ON rs.student_id = s.id
-       WHERE tc.teacher_id = $1 AND COALESCE(rs.overall_score, 0) < 60`,
-      [session.userId]
+       WHERE s.institution_id = $1 AND COALESCE(rs.overall_score, 0) < 60`,
+      [session.institutionId]
     );
 
     return NextResponse.json({

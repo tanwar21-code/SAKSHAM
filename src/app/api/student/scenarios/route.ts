@@ -18,11 +18,15 @@ export async function GET() {
        FROM scenarios s
        JOIN disasters d ON d.id = s.disaster_id
        WHERE s.is_published = true
-          OR EXISTS (
-            SELECT 1 FROM scenario_assignments sa
-            JOIN student_classes sc ON sc.class_id = sa.class_id AND sc.student_id = $1 AND sc.is_current = true
-            WHERE sa.scenario_id = s.id AND sa.is_active = true
-          )
+           OR EXISTS (
+                SELECT 1 FROM scenario_assignments sa
+                WHERE sa.scenario_id = s.id AND sa.is_active = true
+                  AND (
+                    sa.assigned_to_all = true
+                    OR sa.student_id = $1
+                    OR EXISTS (SELECT 1 FROM student_classes sc WHERE sc.class_id = sa.class_id AND sc.student_id = $1 AND sc.is_current = true)
+                  )
+              )
        ORDER BY d.name ASC, s.title ASC`,
       [session.userId]
     );

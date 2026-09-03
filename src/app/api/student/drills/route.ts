@@ -12,14 +12,16 @@ export async function GET() {
     const drills = await query(
       `SELECT d.id, d.title, d.instructions, d.scheduled_at,
               dis.name as disaster_name, dis.icon,
-              c.class_name, c.section,
               COALESCE(dp.participated, false) as participated,
               dp.score as participation_score
        FROM drills d
        JOIN disasters dis ON dis.id = d.disaster_id
-       JOIN classes c ON c.id = d.class_id
-       JOIN student_classes sc ON sc.class_id = d.class_id AND sc.student_id = $1 AND sc.is_current = true
        LEFT JOIN drill_participants dp ON dp.drill_id = d.id AND dp.student_id = $1
+       WHERE (
+         d.assigned_to_all = true
+         OR d.student_id = $1
+         OR (d.class_id IS NOT NULL AND EXISTS (SELECT 1 FROM student_classes sc WHERE sc.class_id = d.class_id AND sc.student_id = $1 AND sc.is_current = true))
+       )
        ORDER BY d.scheduled_at DESC NULLS LAST, d.created_at DESC`,
       [session.userId]
     );

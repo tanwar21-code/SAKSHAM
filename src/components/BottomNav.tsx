@@ -23,7 +23,7 @@ const studentNav: NavItem[] = [
 
 const teacherNav: NavItem[] = [
   { label: 'Home', icon: <Home size={22} />, href: '/teacher' },
-  { label: 'Classes', icon: <BookOpen size={22} />, href: '/teacher/classes' },
+  { label: 'Students', icon: <BookOpen size={22} />, href: '/teacher/students' },
   { label: 'Quizzes', icon: <Target size={22} />, href: '/teacher/quizzes' },
   { label: 'Scenarios', icon: <User size={22} />, href: '/teacher/scenarios' },
   { label: 'Emergency', icon: <AlertTriangle size={22} />, href: '/emergency' },

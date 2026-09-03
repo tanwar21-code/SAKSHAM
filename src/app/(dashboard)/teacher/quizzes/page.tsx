@@ -8,6 +8,84 @@ import Button from '@/components/ui/Button';
 import Input, { Textarea } from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 
+// Inline component: AssignStudents modal content
+function AssignStudents({ quizId, onClose }: { quizId: number | null; onClose: () => void }) {
+  interface Student { student_id: number; full_name: string; roll_number: string; readiness_score: number; readiness_level: string }
+  const [students, setStudents] = React.useState<Student[]>([]);
+  const [loadingStudents, setLoadingStudents] = React.useState(false);
+  const [selected, setSelected] = React.useState<number[]>([]);
+  const [search, setSearch] = React.useState('');
+  const [saving, setSaving] = React.useState(false);
+
+  const load = async (q = '', readiness_lt?: number) => {
+    setLoadingStudents(true);
+    try {
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (readiness_lt) params.set('readiness_lt', String(readiness_lt));
+      const res = await fetch(`/api/teacher/students?${params.toString()}`);
+      const d = await res.json();
+      setStudents(d.students || []);
+    } catch (e) { console.error(e); }
+    finally { setLoadingStudents(false); }
+  };
+
+  React.useEffect(() => { load(); }, []);
+
+  const toggle = (id: number) => setSelected(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+
+  const assignSelected = async (assignAll = false, readiness_lt?: number) => {
+    if (!quizId) return;
+    setSaving(true);
+    try {
+      if (assignAll) {
+        await fetch('/api/teacher/quizzes/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quiz_id: quizId, assign_to_all: true }) });
+      } else if (readiness_lt) {
+        await fetch('/api/teacher/quizzes/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quiz_id: quizId, assign_to_all: false, student_ids: students.filter(s => Number(s.readiness_score) < readiness_lt).map(s => s.student_id) }) });
+      } else {
+        await fetch('/api/teacher/quizzes/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quiz_id: quizId, student_ids: selected }) });
+      }
+      onClose();
+    } catch (e) { console.error(e); }
+    finally { setSaving(false); }
+  };
+
+  return (
+    <div className="space-y-3">
+      <Input label="Search students" value={search} onChange={e => setSearch(e.target.value)} />
+      <div className="flex gap-2">
+        <Button onClick={() => load(search)} variant="outline">Search</Button>
+        <Button onClick={() => { setSearch(''); load(); }} variant="ghost">Clear</Button>
+      </div>
+      <div className="flex gap-2">
+        <Button onClick={() => assignSelected(true)} loading={saving} fullWidth>Assign to All Students</Button>
+        <Button onClick={() => assignSelected(false, 60)} loading={saving} variant="outline">Assign &lt;60% Prepared</Button>
+        <Button onClick={() => assignSelected(false, 40)} loading={saving} variant="outline">Assign &lt;40% Prepared</Button>
+      </div>
+
+      <div className="space-y-2 max-h-64 overflow-y-auto">
+        {loadingStudents ? <p>Loading...</p> : (
+          students.map(s => (
+            <label key={s.student_id} className="flex items-center gap-2 p-2 rounded-xl border border-border">
+              <input type="checkbox" checked={selected.includes(s.student_id)} onChange={() => toggle(s.student_id)} />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-text truncate">{s.full_name}</p>
+                <p className="text-xs text-text-muted">Roll: {s.roll_number}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-sm font-bold">{s.readiness_score}%</p>
+              </div>
+            </label>
+          ))
+        )}
+      </div>
+
+      <Button fullWidth loading={saving} onClick={() => assignSelected(false)}>Assign Selected</Button>
+    </div>
+  );
+}
+
+
 interface QuizItem {
   id: number; title: string; description: string; passing_score: number;
   is_published: boolean; disaster_name: string; question_count: number; assignment_count: number;
@@ -36,7 +114,6 @@ export default function TeacherQuizzesPage() {
   const router = useRouter();
   const [quizzes, setQuizzes] = useState<QuizItem[]>([]);
   const [disasters, setDisasters] = useState<Disaster[]>([]);
-  const [classes, setClasses] = useState<ClassItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
   const [assignQuizId, setAssignQuizId] = useState<number | null>(null);
@@ -46,13 +123,9 @@ export default function TeacherQuizzesPage() {
   const [questions, setQuestions] = useState<DraftQuestion[]>([emptyQuestion()]);
 
   const load = () => {
-    Promise.all([
-      fetch('/api/teacher/quizzes').then(r => r.json()),
-      fetch('/api/teacher/classes').then(r => r.json()),
-    ]).then(([q, c]) => {
+    fetch('/api/teacher/quizzes').then(r => r.json()).then(q => {
       setQuizzes(q.quizzes || []);
       setDisasters(q.disasters || []);
-      setClasses(c.classes || []);
     }).finally(() => setLoading(false));
   };
 
@@ -182,14 +255,10 @@ export default function TeacherQuizzesPage() {
       </Modal>
 
       <Modal isOpen={assignQuizId !== null} onClose={() => setAssignQuizId(null)} title="Assign to class">
-        <div className="space-y-3">
-          <select value={assignClassId} onChange={e => setAssignClassId(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-border bg-white">
-            <option value="">Select class</option>
-            {classes.map(c => <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>)}
-          </select>
-          {classes.length === 0 && <p className="text-xs text-text-muted">No classes assigned to you yet.</p>}
-          <Button fullWidth loading={saving} onClick={assignQuiz} disabled={!assignClassId}>Assign Quiz</Button>
-        </div>
+            <AssignStudents
+              quizId={assignQuizId}
+              onClose={() => { setAssignQuizId(null); setAssignClassId(''); }}
+            />
       </Modal>
     </div>
   );

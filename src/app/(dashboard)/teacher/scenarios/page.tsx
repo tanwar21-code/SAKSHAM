@@ -8,6 +8,76 @@ import Button from '@/components/ui/Button';
 import Input, { Textarea } from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 
+function AssignStudentsScenario({ scenarioId, onClose }: { scenarioId: number | null; onClose: () => void }) {
+  interface Student { student_id: number; full_name: string; roll_number: string; readiness_score: number; readiness_level: string }
+  const [students, setStudents] = React.useState<Student[]>([]);
+  const [selected, setSelected] = React.useState<number[]>([]);
+  const [search, setSearch] = React.useState('');
+  const [loading, setLoading] = React.useState(false);
+  const [saving, setSaving] = React.useState(false);
+
+  const load = React.useCallback(async (q = '', readiness_lt?: number) => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (readiness_lt) params.set('readiness_lt', String(readiness_lt));
+      const res = await fetch(`/api/teacher/students?${params.toString()}`);
+      const d = await res.json();
+      setStudents(d.students || []);
+    } catch (e) { console.error(e); }
+    finally { setLoading(false); }
+  }, []);
+
+  React.useEffect(() => { load(); }, [load]);
+
+  const toggle = (id: number) => setSelected(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+
+  const assign = async (assignAll = false, readiness_lt?: number) => {
+    if (!scenarioId) return;
+    setSaving(true);
+    try {
+      if (assignAll) {
+        await fetch('/api/teacher/scenarios/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario_id: scenarioId, assign_to_all: true }) });
+      } else if (readiness_lt) {
+        await fetch('/api/teacher/scenarios/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario_id: scenarioId, student_ids: students.filter(s => Number(s.readiness_score) < readiness_lt).map(s => s.student_id) }) });
+      } else {
+        await fetch('/api/teacher/scenarios/assign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario_id: scenarioId, student_ids: selected }) });
+      }
+      onClose();
+    } catch (e) { console.error(e); }
+    finally { setSaving(false); }
+  };
+
+  return (
+    <div className="space-y-3">
+      <Input label="Search students" value={search} onChange={e => setSearch(e.target.value)} />
+      <div className="flex gap-2">
+        <Button onClick={() => load(search)} variant="outline">Search</Button>
+        <Button onClick={() => { setSearch(''); load(); }} variant="ghost">Clear</Button>
+      </div>
+      <div className="flex gap-2">
+        <Button onClick={() => assign(true)} fullWidth>Assign to All Students</Button>
+        <Button onClick={() => assign(false, 60)} variant="outline">Assign &lt;60% Prepared</Button>
+        <Button onClick={() => assign(false, 40)} variant="outline">Assign &lt;40% Prepared</Button>
+      </div>
+      <div className="space-y-2 max-h-64 overflow-y-auto">
+        {loading ? <p>Loading...</p> : students.map(s => (
+          <label key={s.student_id} className="flex items-center gap-2 p-2 rounded-xl border border-border">
+            <input type="checkbox" checked={selected.includes(s.student_id)} onChange={() => toggle(s.student_id)} />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-text truncate">{s.full_name}</p>
+              <p className="text-xs text-text-muted">Roll: {s.roll_number}</p>
+            </div>
+            <div className="text-right"><p className="text-sm font-bold">{s.readiness_score}%</p></div>
+          </label>
+        ))}
+      </div>
+      <Button fullWidth loading={saving} onClick={() => assign(false)}>Assign Selected</Button>
+    </div>
+  );
+}
+
 interface ScenarioItem { id: number; title: string; description: string; difficulty: string; is_published: boolean; disaster_name: string; step_count: number; }
 interface Disaster { id: number; name: string; icon: string; }
 interface ClassItem { id: number; class_name: string; section: string; }
@@ -29,23 +99,17 @@ export default function TeacherScenariosPage() {
   const router = useRouter();
   const [scenarios, setScenarios] = useState<ScenarioItem[]>([]);
   const [disasters, setDisasters] = useState<Disaster[]>([]);
-  const [classes, setClasses] = useState<ClassItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
   const [assignId, setAssignId] = useState<number | null>(null);
-  const [assignClassId, setAssignClassId] = useState('');
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ disaster_id: '', title: '', description: '', difficulty: 'beginner' });
   const [steps, setSteps] = useState<DraftStep[]>([emptyStep()]);
 
   const load = () => {
-    Promise.all([
-      fetch('/api/teacher/scenarios').then(r => r.json()),
-      fetch('/api/teacher/classes').then(r => r.json()),
-    ]).then(([s, c]) => {
+    fetch('/api/teacher/scenarios').then(r => r.json()).then(s => {
       setScenarios(s.scenarios || []);
       setDisasters(s.disasters || []);
-      setClasses(c.classes || []);
     }).finally(() => setLoading(false));
   };
 
@@ -68,18 +132,7 @@ export default function TeacherScenariosPage() {
     }
   };
 
-  const assign = async () => {
-    if (!assignId || !assignClassId) return;
-    setSaving(true);
-    await fetch('/api/teacher/scenarios/assign', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scenario_id: assignId, class_id: Number(assignClassId) }),
-    });
-    setSaving(false);
-    setAssignId(null);
-    load();
-  };
+  // legacy class-assign removed; use AssignStudentsScenario component instead
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-6 pb-8">
@@ -165,14 +218,8 @@ export default function TeacherScenariosPage() {
         </form>
       </Modal>
 
-      <Modal isOpen={assignId !== null} onClose={() => setAssignId(null)} title="Assign to class">
-        <div className="space-y-3">
-          <select value={assignClassId} onChange={e => setAssignClassId(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-border bg-white">
-            <option value="">Select class</option>
-            {classes.map(c => <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>)}
-          </select>
-          <Button fullWidth loading={saving} onClick={assign} disabled={!assignClassId}>Assign Scenario</Button>
-        </div>
+      <Modal isOpen={assignId !== null} onClose={() => setAssignId(null)} title="Assign Scenario">
+        <AssignStudentsScenario scenarioId={assignId} onClose={() => { setAssignId(null); }} />
       </Modal>
     </div>
   );

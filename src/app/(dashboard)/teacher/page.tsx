@@ -77,12 +77,27 @@ export default function TeacherDashboard() {
         </Card>
       </div>
 
-      {/* Classes */}
-      {data && data.classes.length > 0 && (
+      {/* Students (replaces Classes) */}
+      {data && data.classes && (
         <div className="mb-4">
-          <h2 className="text-base font-bold text-text mb-2">Your Classes</h2>
+          <h2 className="text-base font-bold text-text mb-2">Students</h2>
           <div className="space-y-2">
-            {data.classes.map(c => (
+            <Card onClick={() => router.push('/teacher/students')} interactive>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-text">View all students</p>
+                  <p className="text-xs text-text-muted">{data.totalStudents || 0} students</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="text-right">
+                    <p className="text-sm font-bold text-text">{Math.round(data.avgReadiness || 0)}%</p>
+                    <ProgressBar value={data.avgReadiness || 0} size="sm" className="w-16" />
+                  </div>
+                  <ChevronRight size={16} className="text-text-muted" />
+                </div>
+              </div>
+            </Card>
+            {false && data?.classes?.map(c => (
               <Card key={c.class_id} onClick={() => router.push(`/teacher/classes?id=${c.class_id}`)} interactive>
                 <div className="flex items-center justify-between">
                   <div>
