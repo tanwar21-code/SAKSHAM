@@ -26,9 +26,10 @@ export default function Card({
   return (
     <Component
       className={`
-        bg-white rounded-2xl border border-border
+        relative rounded-2xl border border-white/[0.08] bg-[#121723] text-slate-100 text-left
+        transition-all duration-200
         ${paddings[padding]}
-        ${interactive || onClick ? 'card-interactive cursor-pointer active:scale-[0.98]' : ''}
+        ${interactive || onClick ? 'card-interactive cursor-pointer active:scale-[0.98] hover:border-white/20 hover:bg-[#151c2b]' : ''}
         ${className}
       `}
       onClick={onClick}

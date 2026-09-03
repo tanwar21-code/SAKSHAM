@@ -100,8 +100,8 @@ export default function RegisterPage() {
         body = {
           institution_id: teacherInstitutionId,
           full_name: teacherName,
-          primary_email: teacherEmail,
-          primary_mobile: teacherMobile,
+          email: teacherEmail,
+          mobile_number: teacherMobile,
           alternate_contact: teacherAlternate,
           password: teacherPassword,
         };
@@ -129,30 +129,32 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col">
+    <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col justify-center px-4 py-8">
       {/* Header */}
-      <div className="pt-8 pb-4 text-center">
+      <div className="pb-4 text-center">
         <Link href="/" className="inline-flex items-center gap-2 mb-3">
-          <Shield className="text-primary" size={28} />
-          <span className="text-xl font-bold gradient-text">SAKSHAM</span>
+          <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[#4ADE80] shadow-[0_0_12px_rgba(74,222,128,0.3)]">
+            <Shield size={20} strokeWidth={2.5} />
+          </div>
+          <span className="text-xl font-extrabold tracking-wider gradient-text">SAKSHAM</span>
         </Link>
-        <h1 className="text-2xl font-bold text-text">Create Account</h1>
-        <p className="text-sm text-text-muted mt-1">Join the disaster preparedness community</p>
+        <h1 className="text-2xl font-black text-white tracking-tight">Create Account</h1>
+        <p className="text-xs text-slate-400 mt-1">Join the disaster preparedness community</p>
       </div>
 
-      <div className="flex-1 max-w-lg mx-auto w-full px-4 pb-8">
+      <div className="max-w-md mx-auto w-full bg-[#121723] border border-white/10 rounded-3xl p-6 shadow-2xl">
         {/* Role Tabs */}
-        <div className="flex bg-gray-100 rounded-xl p-1 mb-5">
+        <div className="flex bg-[#0d121c] border border-white/[0.08] rounded-2xl p-1 mb-5">
           {roleTabs.map((tab) => (
             <button
               key={tab.role}
               onClick={() => { setRole(tab.role); setError(''); }}
               className={`
-                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg
-                text-sm font-semibold transition-all duration-200 min-h-[44px]
+                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl
+                text-xs font-bold transition-all duration-200 min-h-[42px] cursor-pointer
                 ${role === tab.role
-                  ? 'bg-white text-primary shadow-sm'
-                  : 'text-text-muted hover:text-text'
+                  ? 'bg-[#22C55E] text-slate-950 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
+                  : 'text-slate-400 hover:text-white'
                 }
               `}
             >
@@ -162,7 +164,7 @@ export default function RegisterPage() {
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* ===== ADMIN FORM ===== */}
           {role === 'admin' && (
             <>
@@ -174,7 +176,7 @@ export default function RegisterPage() {
               <Input label="Expected Student Count" type="number" placeholder="Approximate number of students" value={expectedStudentCount} onChange={(e) => setExpectedStudentCount(e.target.value)} />
               <div className="relative">
                 <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[38px] text-text-muted p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
@@ -201,7 +203,7 @@ export default function RegisterPage() {
               <Input label="Parent Mobile Number" type="tel" placeholder="Parent's mobile (optional)" value={parentMobile} onChange={(e) => setParentMobile(e.target.value)} />
               <div className="relative">
                 <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={studentPassword} onChange={(e) => setStudentPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[38px] text-text-muted p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
@@ -225,7 +227,7 @@ export default function RegisterPage() {
               <Input label="Alternate Contact" type="tel" placeholder="Optional" value={teacherAlternate} onChange={(e) => setTeacherAlternate(e.target.value)} />
               <div className="relative">
                 <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={teacherPassword} onChange={(e) => setTeacherPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[38px] text-text-muted p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
@@ -233,20 +235,20 @@ export default function RegisterPage() {
           )}
 
           {error && (
-            <div className="bg-red-50 text-emergency text-sm p-3 rounded-xl border border-red-200 animate-shake">
+            <div className="bg-rose-500/15 text-rose-300 text-xs p-3 rounded-xl border border-rose-500/30 animate-shake">
               {error}
             </div>
           )}
 
-          <Button type="submit" fullWidth loading={loading} size="lg">
+          <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
             {role === 'admin' ? 'Register Institution' : `Register as ${role === 'student' ? 'Student' : 'Teacher'}`}
           </Button>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-sm text-text-muted">
+        <div className="mt-6 text-center pt-4 border-t border-white/[0.08]">
+          <p className="text-xs text-slate-400">
             Already have an account?{' '}
-            <Link href="/login" className="text-primary font-semibold hover:underline">
+            <Link href="/login" className="text-[#4ADE80] font-bold hover:underline">
               Sign In
             </Link>
           </p>

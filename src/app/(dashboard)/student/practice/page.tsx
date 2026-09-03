@@ -55,22 +55,28 @@ function PracticeContent() {
 
   if (loading) {
     return (
-      <div className="max-w-lg mx-auto px-4 pt-6">
+      <div className="max-w-lg mx-auto px-4 pt-6 pb-nav">
         {[1, 2, 3].map(i => <div key={i} className="h-24 rounded-2xl skeleton mb-3" />)}
       </div>
     );
   }
 
   return (
-    <div className="max-w-lg mx-auto px-4 pt-6">
-      <div className="flex items-center gap-3 mb-4">
-        <button onClick={() => router.push('/student')} className="p-2 rounded-xl hover:bg-gray-100 min-h-[44px] min-w-[44px] flex items-center justify-center">
+    <div className="max-w-lg mx-auto px-4 pt-4 pb-nav">
+      <div className="flex items-center gap-3 mb-5">
+        <button
+          onClick={() => router.push('/student')}
+          className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors cursor-pointer"
+        >
           <ArrowLeft size={20} />
         </button>
-        <h1 className="text-xl font-bold text-text">Practice</h1>
+        <div>
+          <h1 className="text-xl font-bold text-white tracking-tight">Practice & Drills</h1>
+          <p className="text-xs text-slate-400">Test your readiness in simulated environments</p>
+        </div>
       </div>
 
-      <div className="flex bg-gray-100 rounded-xl p-1 mb-5">
+      <div className="flex bg-[#0d121c] border border-white/[0.08] rounded-2xl p-1 mb-5">
         {([
           { id: 'quiz' as const, label: 'Quizzes', icon: <Trophy size={14} /> },
           { id: 'scenario' as const, label: 'Scenarios', icon: <Target size={14} /> },
@@ -79,8 +85,10 @@ function PracticeContent() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`flex-1 flex items-center justify-center gap-1 py-2.5 rounded-lg text-xs font-semibold transition-all min-h-[44px] ${
-              tab === t.id ? 'bg-white text-primary shadow-sm' : 'text-text-muted'
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold transition-all min-h-[42px] cursor-pointer ${
+              tab === t.id
+                ? 'bg-[#22C55E] text-slate-950 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
             {t.icon} {t.label}
@@ -89,71 +97,88 @@ function PracticeContent() {
       </div>
 
       {tab === 'quiz' && (
-        <div className="space-y-2 stagger-children">
+        <div className="space-y-2.5 stagger-children">
           {quizzes.map(q => (
             <Card key={q.id} onClick={() => router.push(`/student/quiz/${q.id}`)} interactive>
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3.5">
                 <span className="text-2xl mt-0.5">{q.icon || '📝'}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-text">{q.title}</p>
-                  <p className="text-xs text-text-muted">{q.disaster_name} • {q.question_count} questions</p>
-                  <div className="flex items-center gap-2 mt-1.5">
+                  <p className="text-sm font-bold text-white truncate">{q.title}</p>
+                  <p className="text-xs text-slate-400">{q.disaster_name} • {q.question_count} questions</p>
+                  <div className="flex items-center gap-2 mt-2">
                     {q.best_score !== null && (
                       <Badge variant={q.best_score >= q.passing_score ? 'success' : 'warning'}>Best: {q.best_score}%</Badge>
                     )}
                     {q.attempts > 0 && <Badge variant="neutral">{q.attempts} attempt{q.attempts > 1 ? 's' : ''}</Badge>}
                   </div>
                 </div>
-                <ChevronRight size={16} className="text-text-muted mt-2" />
+                <ChevronRight size={16} className="text-slate-500 mt-2 shrink-0" />
               </div>
             </Card>
           ))}
-          {quizzes.length === 0 && <div className="text-center py-12"><p className="text-4xl mb-3">📝</p><p className="text-text-muted">No quizzes available yet.</p></div>}
+          {quizzes.length === 0 && (
+            <div className="text-center py-12 bg-[#121723] rounded-2xl border border-white/[0.08] p-8">
+              <p className="text-3xl mb-2">📝</p>
+              <p className="text-xs text-slate-400">No quizzes available yet.</p>
+            </div>
+          )}
         </div>
       )}
 
       {tab === 'scenario' && (
-        <div className="space-y-2 stagger-children">
+        <div className="space-y-2.5 stagger-children">
           {scenarios.map(s => (
             <Card key={s.id} onClick={() => router.push(`/student/scenario/${s.id}`)} interactive>
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3.5">
                 <span className="text-2xl mt-0.5">{s.icon || '🎮'}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-text">{s.title}</p>
-                  <p className="text-xs text-text-muted">{s.disaster_name} • {s.step_count} decisions</p>
-                  <div className="flex items-center gap-2 mt-1.5">
+                  <p className="text-sm font-bold text-white truncate">{s.title}</p>
+                  <p className="text-xs text-slate-400">{s.disaster_name} • {s.step_count} decisions</p>
+                  <div className="flex items-center gap-2 mt-2">
                     <Badge variant={s.difficulty === 'beginner' ? 'success' : s.difficulty === 'intermediate' ? 'warning' : 'danger'}>{s.difficulty}</Badge>
                     {s.best_score !== null && <Badge variant={s.best_score >= 70 ? 'success' : 'warning'}>Best: {s.best_score}%</Badge>}
                   </div>
                 </div>
-                <ChevronRight size={16} className="text-text-muted mt-2" />
+                <ChevronRight size={16} className="text-slate-500 mt-2 shrink-0" />
               </div>
             </Card>
           ))}
-          {scenarios.length === 0 && <div className="text-center py-12"><p className="text-4xl mb-3">🎮</p><p className="text-text-muted">No scenarios available yet.</p></div>}
+          {scenarios.length === 0 && (
+            <div className="text-center py-12 bg-[#121723] rounded-2xl border border-white/[0.08] p-8">
+              <p className="text-3xl mb-2">🎮</p>
+              <p className="text-xs text-slate-400">No scenarios available yet.</p>
+            </div>
+          )}
         </div>
       )}
 
       {tab === 'drill' && (
-        <div className="space-y-2 stagger-children">
+        <div className="space-y-2.5 stagger-children">
           {drills.map(d => (
             <Card key={d.id}>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">{d.icon || '🚨'}</span>
+              <div className="flex items-start gap-3.5">
+                <span className="text-2xl mt-0.5">{d.icon || '🚨'}</span>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold">{d.title}</p>
-                  <p className="text-xs text-text-muted">{d.disaster_name} • {d.class_name}-{d.section}</p>
-                  {d.instructions && <p className="text-xs text-text-muted mt-1">{d.instructions}</p>}
-                  {d.participated ? (
-                    <Badge variant="success" className="mt-2">Participated</Badge>
-                  ) : (
-                    <Button size="sm" className="mt-2 !min-h-[40px]" onClick={() => joinDrill(d.id)}>Mark participation</Button>
-                  )}
+                  <p className="text-sm font-bold text-white">{d.title}</p>
+                  <p className="text-xs text-slate-400">{d.disaster_name} • {d.class_name}-{d.section}</p>
+                  {d.instructions && <p className="text-xs text-slate-300 mt-1 bg-white/[0.04] p-2 rounded-lg">{d.instructions}</p>}
+                  <div className="mt-2.5">
+                    {d.participated ? (
+                      <Badge variant="success">Participated</Badge>
+                    ) : (
+                      <Button size="sm" onClick={() => joinDrill(d.id)}>Mark participation</Button>
+                    )}
+                  </div>
                 </div>
               </div>
             </Card>
           ))}
-          {drills.length === 0 && <div className="text-center py-12"><p className="text-4xl mb-3">🚨</p><p className="text-text-muted">No class drills assigned yet.</p></div>}
+          {drills.length === 0 && (
+            <div className="text-center py-12 bg-[#121723] rounded-2xl border border-white/[0.08] p-8">
+              <p className="text-3xl mb-2">🚨</p>
+              <p className="text-xs text-slate-400">No class drills assigned yet.</p>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -64,30 +64,32 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col">
+    <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col justify-center px-4 py-8">
       {/* Header */}
-      <div className="pt-8 pb-6 text-center">
-        <Link href="/" className="inline-flex items-center gap-2 mb-4">
-          <Shield className="text-primary" size={28} />
-          <span className="text-xl font-bold gradient-text">SAKSHAM</span>
+      <div className="pb-6 text-center">
+        <Link href="/" className="inline-flex items-center gap-2 mb-3">
+          <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[#4ADE80] shadow-[0_0_12px_rgba(74,222,128,0.3)]">
+            <Shield size={20} strokeWidth={2.5} />
+          </div>
+          <span className="text-xl font-extrabold tracking-wider gradient-text">SAKSHAM</span>
         </Link>
-        <h1 className="text-2xl font-bold text-text">Welcome back</h1>
-        <p className="text-sm text-text-muted mt-1">Sign in to continue your journey</p>
+        <h1 className="text-2xl font-black text-white tracking-tight">Welcome back</h1>
+        <p className="text-xs text-slate-400 mt-1">Sign in to continue your disaster readiness journey</p>
       </div>
 
-      <div className="flex-1 max-w-lg mx-auto w-full px-4 pb-8">
+      <div className="max-w-md mx-auto w-full bg-[#121723] border border-white/10 rounded-3xl p-6 shadow-2xl">
         {/* Role Tabs */}
-        <div className="flex bg-gray-100 rounded-xl p-1 mb-6">
+        <div className="flex bg-[#0d121c] border border-white/[0.08] rounded-2xl p-1 mb-6">
           {roleTabs.map((tab) => (
             <button
               key={tab.role}
               onClick={() => { setRole(tab.role); setError(''); setIdentifier(''); }}
               className={`
-                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg
-                text-sm font-semibold transition-all duration-200 min-h-[44px]
+                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl
+                text-xs font-bold transition-all duration-200 min-h-[42px] cursor-pointer
                 ${role === tab.role
-                  ? 'bg-white text-primary shadow-sm'
-                  : 'text-text-muted hover:text-text'
+                  ? 'bg-[#22C55E] text-slate-950 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
+                  : 'text-slate-400 hover:text-white'
                 }
               `}
             >
@@ -129,28 +131,28 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-[38px] text-text-muted p-1 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
 
           {error && (
-            <div className="bg-red-50 text-emergency text-sm p-3 rounded-xl border border-red-200 animate-shake">
+            <div className="bg-rose-500/15 text-rose-300 text-xs p-3 rounded-xl border border-rose-500/30 animate-shake">
               {error}
             </div>
           )}
 
-          <Button type="submit" fullWidth loading={loading} size="lg">
+          <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
             Sign In
           </Button>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-sm text-text-muted">
+        <div className="mt-6 text-center pt-4 border-t border-white/[0.08]">
+          <p className="text-xs text-slate-400">
             Don&apos;t have an account?{' '}
-            <Link href="/register" className="text-primary font-semibold hover:underline">
-              Register
+            <Link href="/register" className="text-[#4ADE80] font-bold hover:underline">
+              Register here
             </Link>
           </p>
         </div>
