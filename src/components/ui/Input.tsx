@@ -22,7 +22,7 @@ export default function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-[13px] font-medium text-[var(--text-secondary)] mb-1.5"
+          className="block text-[13px] font-medium tracking-[0.01em] text-[var(--text-secondary)] mb-1.5"
         >
           {label}
         </label>
@@ -36,21 +36,21 @@ export default function Input({
         <input
           id={inputId}
           className={`
-            w-full min-h-[42px] px-3.5 py-2.5 rounded-lg border text-sm
+            w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-sm
             bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
             border-[var(--border-default)] hover:border-[var(--border-strong)]
-            focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20
+            focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-surface)]
             disabled:opacity-60 disabled:bg-[var(--bg-subtle)] disabled:cursor-not-allowed
             transition-colors duration-150 ease-out
             ${icon ? 'pl-10' : ''}
-            ${error ? 'border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]/20' : ''}
+            ${error ? 'border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]' : ''}
             ${className}
           `}
           {...props}
         />
       </div>
       {hint && !error && (
-        <p className="mt-1.5 text-xs text-[var(--text-muted)]">{hint}</p>
+        <p className="mt-1.5 text-xs text-[var(--text-caption)]">{hint}</p>
       )}
       {error && (
         <p className="mt-1.5 text-xs font-medium text-[var(--status-danger)]">{error}</p>
@@ -79,7 +79,7 @@ export function Textarea({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-[13px] font-medium text-[var(--text-secondary)] mb-1.5"
+          className="block text-[13px] font-medium tracking-[0.01em] text-[var(--text-secondary)] mb-1.5"
         >
           {label}
         </label>
@@ -90,16 +90,16 @@ export function Textarea({
           w-full px-3.5 py-2.5 rounded-lg border text-sm
           bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
           border-[var(--border-default)] hover:border-[var(--border-strong)]
-          focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20
+          focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-surface)]
           disabled:opacity-60 disabled:bg-[var(--bg-subtle)] disabled:cursor-not-allowed
           transition-colors duration-150 ease-out resize-y min-h-[88px]
-          ${error ? 'border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]/20' : ''}
+          ${error ? 'border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]' : ''}
           ${className}
         `}
         {...props}
       />
       {hint && !error && (
-        <p className="mt-1.5 text-xs text-[var(--text-muted)]">{hint}</p>
+        <p className="mt-1.5 text-xs text-[var(--text-caption)]">{hint}</p>
       )}
       {error && (
         <p className="mt-1.5 text-xs font-medium text-[var(--status-danger)]">{error}</p>
@@ -128,7 +128,7 @@ export function Select({
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-[13px] font-medium text-[var(--text-secondary)] mb-1.5"
+          className="block text-[13px] font-medium tracking-[0.01em] text-[var(--text-secondary)] mb-1.5"
         >
           {label}
         </label>
@@ -136,10 +136,10 @@ export function Select({
       <select
         id={selectId}
         className={`
-          w-full min-h-[42px] px-3.5 py-2.5 rounded-lg border text-sm
+          w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-sm
           bg-[var(--bg-surface)] text-[var(--text-primary)]
           border-[var(--border-default)] hover:border-[var(--border-strong)]
-          focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20
+          focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-surface)]
           disabled:opacity-60 disabled:bg-[var(--bg-subtle)] disabled:cursor-not-allowed
           transition-colors duration-150 ease-out cursor-pointer
           ${error ? 'border-[var(--status-danger)]' : ''}

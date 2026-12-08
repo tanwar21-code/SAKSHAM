@@ -12,7 +12,7 @@ const paddings = {
   none: '',
   sm: 'p-4',
   md: 'p-5 lg:p-6',
-  lg: 'p-6 lg:p-8',
+  lg: 'p-6 lg:p-7',
 };
 
 export default function Card({
@@ -33,7 +33,7 @@ export default function Card({
         ${paddings[padding]}
         ${
           isClickable
-            ? 'card-interactive cursor-pointer hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]'
+            ? 'card-interactive cursor-pointer hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]'
             : ''
         }
         ${className}

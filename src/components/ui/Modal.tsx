@@ -42,9 +42,9 @@ export default function Modal({
       role="dialog"
       aria-modal="true"
     >
-      {/* Backdrop */}
+      {/* Warm Stone Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] animate-fade-in"
+        className="fixed inset-0 bg-stone-950/45 backdrop-blur-[2px] animate-fade-in"
         onClick={onClose}
       />
 
@@ -72,7 +72,7 @@ export default function Modal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="p-2 -mr-1.5 -mt-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors duration-150 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+              className="p-2 -mr-1.5 -mt-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors duration-150 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
             >
               <X size={18} />
             </button>

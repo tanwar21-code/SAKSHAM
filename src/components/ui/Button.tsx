@@ -13,17 +13,17 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--accent-primary)] text-white font-semibold hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] border border-transparent',
+    'bg-[var(--accent-primary)] text-[var(--text-on-accent)] font-semibold hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] border border-transparent',
   'pill-green':
-    'bg-[var(--accent-primary)] text-white font-semibold hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] border border-transparent rounded-full',
+    'bg-[var(--accent-primary)] text-[var(--text-on-accent)] font-semibold hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] border border-transparent rounded-full',
   secondary:
-    'bg-[var(--accent-secondary)] text-white font-semibold hover:opacity-90 active:opacity-85 border border-transparent',
+    'bg-[var(--accent-secondary)] text-[var(--text-on-accent)] font-semibold hover:bg-[var(--accent-secondary-hover)] active:opacity-90 border border-transparent',
   danger:
-    'bg-[var(--status-danger)] text-white font-semibold hover:opacity-90 active:opacity-85 border border-transparent',
+    'bg-[var(--status-danger)] text-[var(--text-on-accent)] font-semibold hover:opacity-90 active:opacity-85 border border-transparent',
   ghost:
-    'bg-transparent text-[var(--text-secondary)] font-medium hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:bg-[var(--bg-subtle)] border border-transparent',
+    'bg-transparent text-[var(--text-secondary)] font-medium hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] active:bg-[var(--bg-subtle)] border border-transparent',
   outline:
-    'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] active:bg-[var(--bg-subtle)]',
+    'bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] font-semibold hover:bg-[var(--bg-subtle)] active:bg-[var(--bg-hover)]',
 };
 
 const sizes: Record<ButtonSize, string> = {

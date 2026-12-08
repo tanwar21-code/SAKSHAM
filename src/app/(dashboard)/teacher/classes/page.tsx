@@ -196,7 +196,7 @@ function ClassesContent() {
               </thead>
               <tbody className="divide-y divide-[var(--border-default)]">
                 {students.map((s) => (
-                  <tr key={s.student_id} className="hover:bg-[var(--bg-subtle)]/50 transition-colors">
+                  <tr key={s.student_id} className="hover:bg-[var(--bg-hover)] transition-colors">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-full bg-[var(--accent-soft)] flex items-center justify-center text-xs font-bold text-[var(--accent-primary)]">

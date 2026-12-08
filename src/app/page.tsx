@@ -15,6 +15,7 @@ import {
 import { FloodIllustration } from '@/components/graphics/DisasterGraphics';
 import { DefenderBadge, SharpshooterBadge, ChampionBadge, FlameBadge } from '@/components/graphics/BadgeShields';
 import { ThemeToggle } from '@/components/ThemeProvider';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function LandingPage() {
   return (
@@ -26,10 +27,8 @@ export default function LandingPage() {
             href="/"
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-lg"
           >
-            <div className="w-8 h-8 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0">
-              <Shield size={18} strokeWidth={2.2} />
-            </div>
-            <span className="font-bold text-base tracking-tight text-[var(--text-primary)]">
+            <BrandLogo size={32} />
+            <span className="font-semibold text-base tracking-tight text-[var(--text-primary)]">
               SAKSHAM
             </span>
           </Link>
@@ -50,13 +49,13 @@ export default function LandingPage() {
             <ThemeToggle className="!h-9 !w-9" />
             <Link
               href="/login"
-              className="px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] rounded-lg transition-colors min-h-[40px] flex items-center"
+              className="px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] rounded-lg transition-colors min-h-[40px] flex items-center"
             >
               Sign In
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] rounded-lg transition-colors min-h-[40px] flex items-center"
+              className="px-4 py-2 text-sm font-semibold text-[var(--text-on-accent)] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] active:bg-[var(--accent-primary-active)] rounded-lg transition-colors min-h-[40px] flex items-center"
             >
               Get Started
             </Link>
@@ -326,7 +325,7 @@ export default function LandingPage() {
           </div>
 
           {/* CTA Banner */}
-          <div className="mt-12 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-12 bg-[var(--accent-wash)] border border-[var(--accent-primary)]/20 rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-[60ch]">
               <h2 className="heading-2 mb-1.5">Ready to build a safer campus?</h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)]">
@@ -347,12 +346,12 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t border-[var(--border-default)] bg-[var(--bg-surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
-          <div className="flex items-center gap-2">
-            <Shield className="text-[var(--accent-primary)]" size={16} />
+          <div className="flex items-center gap-2.5">
+            <BrandLogo size={22} />
             <span className="font-semibold text-[var(--text-primary)]">SAKSHAM</span>
             <span>· Disaster Readiness &amp; Response Education System</span>
           </div>
-          <p className="text-[var(--text-muted)]">© 2026 SAKSHAM. Built for a safer tomorrow.</p>
+          <p className="text-[var(--text-caption)]">© 2026 SAKSHAM. Built for a safer tomorrow.</p>
         </div>
       </footer>
     </div>

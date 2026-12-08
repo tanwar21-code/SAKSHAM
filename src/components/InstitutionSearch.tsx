@@ -85,10 +85,10 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
           onFocus={() => query.length >= 2 && setIsOpen(true)}
           placeholder="Start typing your institution name..."
           className={`
-            w-full min-h-[42px] pl-10 pr-10 py-2.5 rounded-lg border text-sm
+            w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-lg border text-sm
             bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
             border-[var(--border-default)] hover:border-[var(--border-strong)]
-            focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20
+            focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-surface)]
             transition-colors duration-150 ease-out
             ${error ? 'border-[var(--status-danger)]' : ''}
           `}
@@ -114,7 +114,7 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
               key={inst.id}
               type="button"
               onClick={() => handleSelect(inst)}
-              className="w-full px-3.5 py-2.5 text-left hover:bg-[var(--bg-subtle)] active:bg-[var(--accent-soft)]
+              className="w-full px-3.5 py-2.5 text-left hover:bg-[var(--bg-hover)] active:bg-[var(--accent-soft)]
                 flex items-center gap-3 transition-colors duration-150 min-h-[44px] cursor-pointer"
             >
               <Building2 size={16} className="text-[var(--accent-primary)] shrink-0" />

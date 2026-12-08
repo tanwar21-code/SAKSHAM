@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, User, BookOpen, Building2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { User, BookOpen, Building2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import InstitutionSearch from '@/components/InstitutionSearch';
 import { ThemeToggle } from '@/components/ThemeProvider';
+import BrandLogo from '@/components/BrandLogo';
 
 type RegisterRole = 'student' | 'teacher' | 'admin';
 
@@ -148,12 +149,10 @@ export default function RegisterPage() {
           {/* Header */}
           <div className="text-center mb-6">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
-              <div className="w-9 h-9 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center">
-                <Shield size={19} strokeWidth={2.2} />
-              </div>
-              <span className="text-lg font-bold tracking-tight text-[var(--text-primary)]">SAKSHAM</span>
+              <BrandLogo size={36} />
+              <span className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">SAKSHAM</span>
             </Link>
-            <h1 className="heading-2 text-2xl font-bold text-[var(--text-primary)]">Create Account</h1>
+            <h1 className="heading-2 text-2xl font-semibold text-[var(--text-primary)]">Create Account</h1>
             <p className="text-sm text-[var(--text-secondary)] mt-1">
               Join the disaster preparedness community
             </p>

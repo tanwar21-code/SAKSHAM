@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Shield,
   ShieldAlert,
   LogOut,
   Menu,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import BottomNav, { UserRole, studentNav, teacherNav, adminNav, NavItem } from '@/components/BottomNav';
 import { ThemeToggle } from '@/components/ThemeProvider';
+import BrandLogo from '@/components/BrandLogo';
 
 const roleLabels: Record<UserRole, string> = {
   student: 'Student Portal',
@@ -81,14 +81,12 @@ export default function DashboardShell({
             href={`/${role}`}
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] rounded-lg"
           >
-            <div className="w-8 h-8 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center shrink-0">
-              <Shield size={18} strokeWidth={2.2} />
-            </div>
+            <BrandLogo size={32} />
             <div>
-              <span className="font-bold text-sm tracking-tight text-[var(--text-primary)] block leading-none">
+              <span className="font-semibold text-sm tracking-tight text-[var(--text-primary)] block leading-none">
                 SAKSHAM
               </span>
-              <span className="text-[11px] font-medium text-[var(--text-muted)] block mt-0.5">
+              <span className="text-[11px] font-medium text-[var(--text-caption)] block mt-0.5">
                 {roleLabels[role]}
               </span>
             </div>
@@ -97,7 +95,7 @@ export default function DashboardShell({
 
         {/* Navigation Links */}
         <nav aria-label="Primary sidebar navigation" className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <p className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--text-caption)]">
             Navigation
           </p>
           {items.map((item) => {
@@ -117,7 +115,7 @@ export default function DashboardShell({
                       ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
                       : item.isDanger
                         ? 'text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)] font-medium'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] font-medium'
+                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] font-medium'
                   }
                 `}
               >
@@ -129,14 +127,14 @@ export default function DashboardShell({
 
           {role !== 'admin' && (
             <div className="pt-4 mt-4 border-t border-[var(--border-default)]">
-              <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <p className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--text-caption)]">
                 Quick Response
               </p>
               <Link
                 href="/emergency"
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--status-danger)] bg-[var(--status-danger-soft)]/70 hover:bg-[var(--status-danger-soft)] border border-[var(--status-danger-border)] transition-colors duration-150 ease-out"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--status-danger)] bg-[var(--status-danger-soft)] hover:opacity-90 border border-[var(--status-danger-border)] transition-opacity duration-150 ease-out"
               >
-                <ShieldAlert size={18} className="shrink-0" />
+                <ShieldAlert size={18} className="shrink-0" strokeWidth={1.75} />
                 <span>Emergency Mode</span>
               </Link>
             </div>
@@ -154,7 +152,7 @@ export default function DashboardShell({
             onClick={handleLogout}
             className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)] transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
           >
-            <LogOut size={18} />
+            <LogOut size={18} strokeWidth={1.75} />
             <span>Sign Out</span>
           </button>
         </div>
@@ -170,23 +168,21 @@ export default function DashboardShell({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer transition-colors"
+                className="lg:hidden p-2 -ml-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer transition-colors"
                 aria-label="Open navigation menu"
               >
-                <Menu size={20} />
+                <Menu size={20} strokeWidth={1.75} />
               </button>
 
               <Link href={`/${role}`} className="lg:hidden flex items-center gap-2 shrink-0">
-                <div className="w-7 h-7 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center">
-                  <Shield size={15} strokeWidth={2.2} />
-                </div>
-                <span className="font-bold text-sm tracking-tight text-[var(--text-primary)]">
+                <BrandLogo size={28} />
+                <span className="font-semibold text-sm tracking-tight text-[var(--text-primary)]">
                   SAKSHAM
                 </span>
               </Link>
 
               <div className="hidden lg:flex items-center gap-2 min-w-0">
-                <span className="text-xs font-medium text-[var(--text-muted)]">{roleLabels[role]}</span>
+                <span className="text-xs font-medium text-[var(--text-caption)]">{roleLabels[role]}</span>
                 <span className="text-xs text-[var(--border-strong)]">/</span>
                 <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
                   {pageTitle}
@@ -199,7 +195,7 @@ export default function DashboardShell({
                 href="/emergency"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--status-danger-soft)] text-[var(--status-danger)] border border-[var(--status-danger-border)] hover:opacity-90 transition-opacity min-h-[36px]"
               >
-                <AlertTriangle size={14} />
+                <AlertTriangle size={14} strokeWidth={1.75} />
                 <span className="hidden sm:inline">Emergency</span>
               </Link>
               <div className="lg:hidden">
@@ -221,26 +217,24 @@ export default function DashboardShell({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] animate-fade-in"
+            className="fixed inset-0 bg-stone-950/45 backdrop-blur-[2px] animate-fade-in"
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="relative w-72 max-w-[82vw] bg-[var(--bg-surface)] border-r border-[var(--border-default)] h-full p-5 flex flex-col justify-between shadow-[var(--shadow-floating)] animate-fade-in">
             <div>
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-default)]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center">
-                    <Shield size={17} />
-                  </div>
+                  <BrandLogo size={32} />
                   <div>
-                    <p className="text-sm font-bold text-[var(--text-primary)]">SAKSHAM</p>
-                    <p className="text-xs text-[var(--text-muted)]">{roleLabels[role]}</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">SAKSHAM</p>
+                    <p className="text-xs text-[var(--text-caption)]">{roleLabels[role]}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                  className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                 >
                   <X size={18} />
                 </button>
@@ -265,7 +259,7 @@ export default function DashboardShell({
                           ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
                           : item.isDanger
                             ? 'text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)] font-medium'
-                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] font-medium'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] font-medium'
                       }`}
                     >
                       {item.icon}
@@ -281,7 +275,7 @@ export default function DashboardShell({
               onClick={handleLogout}
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)] transition-colors w-full cursor-pointer"
             >
-              <LogOut size={18} />
+              <LogOut size={18} strokeWidth={1.75} />
               <span>Sign Out</span>
             </button>
           </div>

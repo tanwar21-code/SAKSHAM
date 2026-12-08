@@ -129,8 +129,8 @@ export default function ScenarioPage() {
           </button>
           <div className="flex-1 flex flex-col items-center justify-center text-center">
             <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-8 sm:p-10 max-w-lg w-full">
-              <div className="w-14 h-14 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mx-auto mb-4 text-3xl">
-                🎮
+              <div className="w-14 h-14 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mx-auto mb-4">
+                <Target size={28} strokeWidth={1.75} />
               </div>
               <h1 className="heading-2 mb-2">Scenario Simulator</h1>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6 max-w-[48ch] mx-auto">

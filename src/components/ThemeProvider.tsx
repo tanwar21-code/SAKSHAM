@@ -62,14 +62,14 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       className={`
         inline-flex items-center justify-center rounded-lg border border-[var(--border-default)]
         bg-[var(--bg-surface)] text-[var(--text-secondary)]
-        hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]
+        hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)]
         transition-colors duration-150 ease-out cursor-pointer
         h-10 w-10 shrink-0
         ${className}
       `}
     >
-      {theme === 'dark' ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}
+      {theme === 'dark' ? <Sun size={18} strokeWidth={1.75} /> : <Moon size={18} strokeWidth={1.75} />}
     </button>
   );
 }

@@ -138,7 +138,7 @@ export default function StudentsPage() {
                   <tr
                     key={s.student_id}
                     onClick={() => router.push(`/teacher/students?highlight=${s.student_id}`)}
-                    className="hover:bg-[var(--bg-subtle)]/60 transition-colors cursor-pointer"
+                    className="hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
                   >
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">

@@ -74,7 +74,7 @@ export default function BottomNav({ role }: { role: UserRole }) {
                     ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
                     : item.isDanger
                       ? 'text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
                 }
               `}
             >

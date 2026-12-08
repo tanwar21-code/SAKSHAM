@@ -360,7 +360,7 @@ export default function TeacherDashboard() {
       {notifOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-stone-950/45 backdrop-blur-[2px]"
             onClick={() => setNotifOpen(false)}
           />
           <div className="relative w-full max-w-sm bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl p-5 shadow-[var(--shadow-floating)] animate-fade-in">

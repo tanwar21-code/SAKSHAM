@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Plus, Send } from 'lucide-react';
+import { ArrowLeft, Plus, Send, ClipboardList } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -294,7 +294,7 @@ export default function TeacherQuizzesPage() {
           ))}
           {quizzes.length === 0 && (
             <Card className="md:col-span-2 xl:col-span-3 text-center py-12">
-              <p className="text-4xl mb-3">📝</p>
+              <ClipboardList size={32} strokeWidth={1.6} className="mx-auto text-[var(--text-muted)] mb-3" />
               <p className="text-sm text-[var(--text-secondary)]">
                 No quizzes yet. Create one or run the seed script.
               </p>

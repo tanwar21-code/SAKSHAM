@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Trophy, Target, ChevronRight, Siren } from 'lucide-react';
+import { ArrowLeft, Trophy, Target, ChevronRight, Siren, FileText } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -141,8 +141,8 @@ function PracticeContent() {
           {quizzes.map((q) => (
             <Card key={q.id} onClick={() => router.push(`/student/quiz/${q.id}`)} interactive>
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-xl shrink-0">
-                  {q.icon || '📝'}
+                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
+                  {q.icon ? <span className="text-lg">{q.icon}</span> : <FileText size={18} strokeWidth={1.75} />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
@@ -174,7 +174,7 @@ function PracticeContent() {
           ))}
           {quizzes.length === 0 && (
             <div className="md:col-span-2 xl:col-span-3 text-center py-12 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-default)] p-8">
-              <p className="text-3xl mb-2">📝</p>
+              <FileText size={32} strokeWidth={1.6} className="mx-auto text-[var(--text-muted)] mb-2.5" />
               <p className="text-sm text-[var(--text-secondary)]">No quizzes available yet.</p>
             </div>
           )}
@@ -187,8 +187,8 @@ function PracticeContent() {
           {scenarios.map((s) => (
             <Card key={s.id} onClick={() => router.push(`/student/scenario/${s.id}`)} interactive>
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-xl shrink-0">
-                  {s.icon || '🎮'}
+                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-[var(--accent-secondary)] shrink-0">
+                  {s.icon ? <span className="text-lg">{s.icon}</span> : <Target size={18} strokeWidth={1.75} />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
@@ -225,7 +225,7 @@ function PracticeContent() {
           ))}
           {scenarios.length === 0 && (
             <div className="md:col-span-2 xl:col-span-3 text-center py-12 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-default)] p-8">
-              <p className="text-3xl mb-2">🎮</p>
+              <Target size={32} strokeWidth={1.6} className="mx-auto text-[var(--text-muted)] mb-2.5" />
               <p className="text-sm text-[var(--text-secondary)]">No scenarios available yet.</p>
             </div>
           )}
@@ -238,8 +238,8 @@ function PracticeContent() {
           {drills.map((d) => (
             <Card key={d.id} className="flex flex-col justify-between h-full">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-xl shrink-0">
-                  {d.icon || '🚨'}
+                <div className="w-10 h-10 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-default)] flex items-center justify-center text-[var(--status-warning)] shrink-0">
+                  {d.icon ? <span className="text-lg">{d.icon}</span> : <Siren size={18} strokeWidth={1.75} />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">{d.title}</p>
@@ -266,7 +266,7 @@ function PracticeContent() {
           ))}
           {drills.length === 0 && (
             <div className="md:col-span-2 xl:col-span-3 text-center py-12 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-default)] p-8">
-              <p className="text-3xl mb-2">🚨</p>
+              <Siren size={32} strokeWidth={1.6} className="mx-auto text-[var(--text-muted)] mb-2.5" />
               <p className="text-sm text-[var(--text-secondary)]">
                 No class drills assigned yet.
               </p>
