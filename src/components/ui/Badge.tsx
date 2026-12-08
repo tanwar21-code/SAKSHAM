@@ -1,6 +1,6 @@
 import React from 'react';
 
-type BadgeVariant = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+type BadgeVariant = 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'accent';
 
 interface BadgeProps {
   variant?: BadgeVariant;
@@ -9,19 +9,21 @@ interface BadgeProps {
 }
 
 const variants: Record<BadgeVariant, string> = {
-  success: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-  warning: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
-  danger: 'bg-rose-500/15 text-rose-400 border border-rose-500/30',
-  info: 'bg-sky-500/15 text-sky-400 border border-sky-500/30',
-  neutral: 'bg-white/[0.08] text-slate-300 border border-white/10',
+  success: 'badge-success',
+  warning: 'badge-warning',
+  danger: 'badge-danger',
+  info: 'badge-info',
+  neutral: 'badge-neutral',
+  accent:
+    'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/20',
 };
 
 export default function Badge({ variant = 'neutral', children, className = '' }: BadgeProps) {
   return (
     <span
       className={`
-        inline-flex items-center px-2.5 py-0.5
-        text-xs font-semibold rounded-full
+        inline-flex items-center gap-1 px-2.5 py-0.5
+        text-xs font-medium rounded-full whitespace-nowrap
         ${variants[variant]}
         ${className}
       `}

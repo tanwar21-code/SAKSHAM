@@ -2,17 +2,18 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, User, BookOpen, Building2, Eye, EyeOff } from 'lucide-react';
+import { Shield, User, BookOpen, Building2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import InstitutionSearch from '@/components/InstitutionSearch';
+import { ThemeToggle } from '@/components/ThemeProvider';
 
 type RegisterRole = 'student' | 'teacher' | 'admin';
 
 const roleTabs: { role: RegisterRole; label: string; icon: React.ReactNode }[] = [
-  { role: 'admin', label: 'Institution', icon: <Building2 size={16} /> },
-  { role: 'student', label: 'Student', icon: <User size={16} /> },
-  { role: 'teacher', label: 'Teacher', icon: <BookOpen size={16} /> },
+  { role: 'admin', label: 'Institution', icon: <Building2 size={15} /> },
+  { role: 'student', label: 'Student', icon: <User size={15} /> },
+  { role: 'teacher', label: 'Teacher', icon: <BookOpen size={15} /> },
 ];
 
 export default function RegisterPage() {
@@ -129,129 +130,319 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col justify-center px-4 py-8">
-      {/* Header */}
-      <div className="pb-4 text-center">
-        <Link href="/" className="inline-flex items-center gap-2 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[#4ADE80] shadow-[0_0_12px_rgba(74,222,128,0.3)]">
-            <Shield size={20} strokeWidth={2.5} />
-          </div>
-          <span className="text-xl font-extrabold tracking-wider gradient-text">SAKSHAM</span>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
+      {/* Top Bar */}
+      <header className="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between max-w-7xl w-full mx-auto">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Home</span>
         </Link>
-        <h1 className="text-2xl font-black text-white tracking-tight">Create Account</h1>
-        <p className="text-xs text-slate-400 mt-1">Join the disaster preparedness community</p>
-      </div>
+        <ThemeToggle className="!h-9 !w-9" />
+      </header>
 
-      <div className="max-w-md mx-auto w-full bg-[#121723] border border-white/10 rounded-3xl p-6 shadow-2xl">
-        {/* Role Tabs */}
-        <div className="flex bg-[#0d121c] border border-white/[0.08] rounded-2xl p-1 mb-5">
-          {roleTabs.map((tab) => (
-            <button
-              key={tab.role}
-              onClick={() => { setRole(tab.role); setError(''); }}
-              className={`
-                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl
-                text-xs font-bold transition-all duration-200 min-h-[42px] cursor-pointer
-                ${role === tab.role
-                  ? 'bg-[#22C55E] text-slate-950 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
-                  : 'text-slate-400 hover:text-white'
-                }
-              `}
-            >
-              {tab.icon}
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* ===== ADMIN FORM ===== */}
-          {role === 'admin' && (
-            <>
-              <Input label="Institution Name *" placeholder="e.g. Delhi Public School" value={institutionName} onChange={(e) => setInstitutionName(e.target.value)} required />
-              <Input label="Institution Email *" type="email" placeholder="admin@school.edu.in" value={institutionEmail} onChange={(e) => setInstitutionEmail(e.target.value)} required />
-              <Input label="Head of Institution *" placeholder="Full name of the head" value={headName} onChange={(e) => setHeadName(e.target.value)} required />
-              <Input label="Primary Contact *" type="tel" placeholder="10-digit mobile number" value={primaryContact} onChange={(e) => setPrimaryContact(e.target.value)} required />
-              <Input label="Alternate Contact" type="tel" placeholder="Optional" value={alternateContact} onChange={(e) => setAlternateContact(e.target.value)} />
-              <Input label="Expected Student Count" type="number" placeholder="Approximate number of students" value={expectedStudentCount} onChange={(e) => setExpectedStudentCount(e.target.value)} />
-              <div className="relative">
-                <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={adminPassword} onChange={(e) => setAdminPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
+      <div className="flex-1 flex flex-col justify-center px-4 sm:px-6 py-8">
+        <div className="max-w-2xl mx-auto w-full">
+          {/* Header */}
+          <div className="text-center mb-6">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center">
+                <Shield size={19} strokeWidth={2.2} />
               </div>
-            </>
-          )}
-
-          {/* ===== STUDENT FORM ===== */}
-          {role === 'student' && (
-            <>
-              <InstitutionSearch
-                value={studentInstitutionName}
-                onSelect={(inst) => {
-                  setStudentInstitutionId(inst.id);
-                  setStudentInstitutionName(inst.institution_name);
-                }}
-                error={!studentInstitutionId && error.includes('institution') ? error : undefined}
-              />
-              <Input label="Roll Number *" placeholder="Your institutional roll number" value={rollNumber} onChange={(e) => setRollNumber(e.target.value)} required />
-              <Input label="Full Name *" placeholder="Your full name" value={studentName} onChange={(e) => setStudentName(e.target.value)} required />
-              <Input label="Father's Name" placeholder="Father's name" value={fatherName} onChange={(e) => setFatherName(e.target.value)} />
-              <Input label="Mother's Name" placeholder="Mother's name" value={motherName} onChange={(e) => setMotherName(e.target.value)} />
-              <Input label="Email" type="email" placeholder="Your email (optional)" value={studentEmail} onChange={(e) => setStudentEmail(e.target.value)} />
-              <Input label="Mobile Number" type="tel" placeholder="Your mobile (optional)" value={studentMobile} onChange={(e) => setStudentMobile(e.target.value)} />
-              <Input label="Parent Mobile Number" type="tel" placeholder="Parent's mobile (optional)" value={parentMobile} onChange={(e) => setParentMobile(e.target.value)} />
-              <div className="relative">
-                <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={studentPassword} onChange={(e) => setStudentPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </>
-          )}
-
-          {/* ===== TEACHER FORM ===== */}
-          {role === 'teacher' && (
-            <>
-              <InstitutionSearch
-                value={teacherInstitutionName}
-                onSelect={(inst) => {
-                  setTeacherInstitutionId(inst.id);
-                  setTeacherInstitutionName(inst.institution_name);
-                }}
-                error={!teacherInstitutionId && error.includes('institution') ? error : undefined}
-              />
-              <Input label="Full Name *" placeholder="Your full name" value={teacherName} onChange={(e) => setTeacherName(e.target.value)} required />
-              <Input label="Email *" type="email" placeholder="Your email address" value={teacherEmail} onChange={(e) => setTeacherEmail(e.target.value)} required />
-              <Input label="Mobile Number *" type="tel" placeholder="10-digit mobile number" value={teacherMobile} onChange={(e) => setTeacherMobile(e.target.value)} required />
-              <Input label="Alternate Contact" type="tel" placeholder="Optional" value={teacherAlternate} onChange={(e) => setTeacherAlternate(e.target.value)} />
-              <div className="relative">
-                <Input label="Password *" type={showPassword ? 'text' : 'password'} placeholder="Min 6 characters" value={teacherPassword} onChange={(e) => setTeacherPassword(e.target.value)} required minLength={6} />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer">
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </>
-          )}
-
-          {error && (
-            <div className="bg-rose-500/15 text-rose-300 text-xs p-3 rounded-xl border border-rose-500/30 animate-shake">
-              {error}
-            </div>
-          )}
-
-          <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
-            {role === 'admin' ? 'Register Institution' : `Register as ${role === 'student' ? 'Student' : 'Teacher'}`}
-          </Button>
-        </form>
-
-        <div className="mt-6 text-center pt-4 border-t border-white/[0.08]">
-          <p className="text-xs text-slate-400">
-            Already have an account?{' '}
-            <Link href="/login" className="text-[#4ADE80] font-bold hover:underline">
-              Sign In
+              <span className="text-lg font-bold tracking-tight text-[var(--text-primary)]">SAKSHAM</span>
             </Link>
-          </p>
+            <h1 className="heading-2 text-2xl font-bold text-[var(--text-primary)]">Create Account</h1>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">
+              Join the disaster preparedness community
+            </p>
+          </div>
+
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-5 sm:p-6 lg:p-8">
+            {/* Role Tabs */}
+            <div className="flex bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg p-1 mb-6 gap-1">
+              {roleTabs.map((tab) => (
+                <button
+                  key={tab.role}
+                  type="button"
+                  onClick={() => {
+                    setRole(tab.role);
+                    setError('');
+                  }}
+                  className={`
+                    flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md
+                    text-xs font-semibold transition-colors duration-150 min-h-[38px] cursor-pointer
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]
+                    ${
+                      role === tab.role
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }
+                  `}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* ===== ADMIN FORM ===== */}
+              {role === 'admin' && (
+                <>
+                  <Input
+                    label="Institution Name *"
+                    placeholder="e.g. Delhi Public School"
+                    value={institutionName}
+                    onChange={(e) => setInstitutionName(e.target.value)}
+                    required
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Institution Email *"
+                      type="email"
+                      placeholder="admin@school.edu.in"
+                      value={institutionEmail}
+                      onChange={(e) => setInstitutionEmail(e.target.value)}
+                      required
+                    />
+                    <Input
+                      label="Head of Institution *"
+                      placeholder="Full name of the head"
+                      value={headName}
+                      onChange={(e) => setHeadName(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Primary Contact *"
+                      type="tel"
+                      placeholder="10-digit mobile number"
+                      value={primaryContact}
+                      onChange={(e) => setPrimaryContact(e.target.value)}
+                      required
+                    />
+                    <Input
+                      label="Alternate Contact"
+                      type="tel"
+                      placeholder="Optional"
+                      value={alternateContact}
+                      onChange={(e) => setAlternateContact(e.target.value)}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Expected Student Count"
+                      type="number"
+                      placeholder="Approximate number of students"
+                      value={expectedStudentCount}
+                      onChange={(e) => setExpectedStudentCount(e.target.value)}
+                    />
+                    <div className="relative">
+                      <Input
+                        label="Password *"
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Min 6 characters"
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                        required
+                        minLength={6}
+                        className="pr-11"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-1.5 bottom-[3px] text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer rounded-md"
+                      >
+                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* ===== STUDENT FORM ===== */}
+              {role === 'student' && (
+                <>
+                  <InstitutionSearch
+                    value={studentInstitutionName}
+                    onSelect={(inst) => {
+                      setStudentInstitutionId(inst.id);
+                      setStudentInstitutionName(inst.institution_name);
+                    }}
+                    error={!studentInstitutionId && error.includes('institution') ? error : undefined}
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Roll Number *"
+                      placeholder="Your institutional roll number"
+                      value={rollNumber}
+                      onChange={(e) => setRollNumber(e.target.value)}
+                      required
+                    />
+                    <Input
+                      label="Full Name *"
+                      placeholder="Your full name"
+                      value={studentName}
+                      onChange={(e) => setStudentName(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Father's Name"
+                      placeholder="Father's name"
+                      value={fatherName}
+                      onChange={(e) => setFatherName(e.target.value)}
+                    />
+                    <Input
+                      label="Mother's Name"
+                      placeholder="Mother's name"
+                      value={motherName}
+                      onChange={(e) => setMotherName(e.target.value)}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Email"
+                      type="email"
+                      placeholder="Your email (optional)"
+                      value={studentEmail}
+                      onChange={(e) => setStudentEmail(e.target.value)}
+                    />
+                    <Input
+                      label="Mobile Number"
+                      type="tel"
+                      placeholder="Your mobile (optional)"
+                      value={studentMobile}
+                      onChange={(e) => setStudentMobile(e.target.value)}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Parent Mobile Number"
+                      type="tel"
+                      placeholder="Parent's mobile (optional)"
+                      value={parentMobile}
+                      onChange={(e) => setParentMobile(e.target.value)}
+                    />
+                    <div className="relative">
+                      <Input
+                        label="Password *"
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Min 6 characters"
+                        value={studentPassword}
+                        onChange={(e) => setStudentPassword(e.target.value)}
+                        required
+                        minLength={6}
+                        className="pr-11"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-1.5 bottom-[3px] text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer rounded-md"
+                      >
+                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* ===== TEACHER FORM ===== */}
+              {role === 'teacher' && (
+                <>
+                  <InstitutionSearch
+                    value={teacherInstitutionName}
+                    onSelect={(inst) => {
+                      setTeacherInstitutionId(inst.id);
+                      setTeacherInstitutionName(inst.institution_name);
+                    }}
+                    error={!teacherInstitutionId && error.includes('institution') ? error : undefined}
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Full Name *"
+                      placeholder="Your full name"
+                      value={teacherName}
+                      onChange={(e) => setTeacherName(e.target.value)}
+                      required
+                    />
+                    <Input
+                      label="Email *"
+                      type="email"
+                      placeholder="Your email address"
+                      value={teacherEmail}
+                      onChange={(e) => setTeacherEmail(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Mobile Number *"
+                      type="tel"
+                      placeholder="10-digit mobile number"
+                      value={teacherMobile}
+                      onChange={(e) => setTeacherMobile(e.target.value)}
+                      required
+                    />
+                    <Input
+                      label="Alternate Contact"
+                      type="tel"
+                      placeholder="Optional"
+                      value={teacherAlternate}
+                      onChange={(e) => setTeacherAlternate(e.target.value)}
+                    />
+                  </div>
+                  <div className="relative">
+                    <Input
+                      label="Password *"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="Min 6 characters"
+                      value={teacherPassword}
+                      onChange={(e) => setTeacherPassword(e.target.value)}
+                      required
+                      minLength={6}
+                      className="pr-11"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-1.5 bottom-[3px] text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer rounded-md"
+                    >
+                      {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {error && (
+                <div className="bg-[var(--status-danger-soft)] text-[var(--status-danger)] text-xs font-medium p-3 rounded-lg border border-[var(--status-danger-border)] animate-shake">
+                  {error}
+                </div>
+              )}
+
+              <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
+                {role === 'admin'
+                  ? 'Register Institution'
+                  : `Register as ${role === 'student' ? 'Student' : 'Teacher'}`}
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center pt-4 border-t border-[var(--border-default)]">
+              <p className="text-xs text-[var(--text-secondary)]">
+                Already have an account?{' '}
+                <Link href="/login" className="text-[var(--accent-primary)] font-semibold hover:underline">
+                  Sign In
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

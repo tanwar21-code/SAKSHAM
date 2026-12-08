@@ -71,12 +71,12 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
 
   return (
     <div ref={wrapperRef} className="relative w-full">
-      <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
+      <label className="block text-[13px] font-medium text-[var(--text-secondary)] mb-1.5">
         Institution Name
       </label>
       <div className="relative">
-        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-          <Building2 size={18} />
+        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none">
+          <Building2 size={17} />
         </div>
         <input
           type="text"
@@ -85,14 +85,15 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
           onFocus={() => query.length >= 2 && setIsOpen(true)}
           placeholder="Start typing your institution name..."
           className={`
-            w-full pl-11 pr-10 py-3 rounded-xl border border-white/10
-            bg-[#141926] text-white placeholder-slate-500
-            focus:outline-none focus:ring-2 focus:ring-[#22C55E]/30 focus:border-[#22C55E]
-            transition-all duration-200
-            ${error ? 'border-red-500/80' : ''}
+            w-full min-h-[42px] pl-10 pr-10 py-2.5 rounded-lg border text-sm
+            bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
+            border-[var(--border-default)] hover:border-[var(--border-strong)]
+            focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20
+            transition-colors duration-150 ease-out
+            ${error ? 'border-[var(--status-danger)]' : ''}
           `}
         />
-        <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+        <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none">
           {loading ? (
             <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -103,21 +104,21 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
           )}
         </div>
       </div>
-      {error && <p className="mt-1 text-xs font-medium text-red-400">{error}</p>}
+      {error && <p className="mt-1.5 text-xs font-medium text-[var(--status-danger)]">{error}</p>}
 
       {/* Dropdown */}
       {isOpen && results.length > 0 && (
-        <div className="absolute z-50 w-full mt-1.5 bg-[#111624] border border-white/10 rounded-2xl shadow-2xl max-h-48 overflow-y-auto animate-fade-in divide-y divide-white/[0.06]">
+        <div className="absolute z-50 w-full mt-1.5 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl shadow-[var(--shadow-floating)] max-h-52 overflow-y-auto animate-fade-in divide-y divide-[var(--border-default)]">
           {results.map((inst) => (
             <button
               key={inst.id}
+              type="button"
               onClick={() => handleSelect(inst)}
-              className="w-full px-4 py-3 text-left hover:bg-white/[0.06] active:bg-white/[0.1]
-                flex items-center gap-3
-                transition-colors min-h-[48px] cursor-pointer"
+              className="w-full px-3.5 py-2.5 text-left hover:bg-[var(--bg-subtle)] active:bg-[var(--accent-soft)]
+                flex items-center gap-3 transition-colors duration-150 min-h-[44px] cursor-pointer"
             >
-              <Building2 size={16} className="text-[#4ADE80] shrink-0" />
-              <span className="text-sm font-medium text-white truncate">
+              <Building2 size={16} className="text-[var(--accent-primary)] shrink-0" />
+              <span className="text-sm font-medium text-[var(--text-primary)] truncate">
                 {inst.institution_name}
               </span>
             </button>
@@ -126,8 +127,8 @@ export default function InstitutionSearch({ value, onSelect, onQueryChange, erro
       )}
 
       {isOpen && query.length >= 2 && results.length === 0 && !loading && (
-        <div className="absolute z-50 w-full mt-1.5 bg-[#111624] border border-white/10 rounded-2xl shadow-2xl p-4 animate-fade-in">
-          <p className="text-xs text-slate-400 text-center">
+        <div className="absolute z-50 w-full mt-1.5 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl shadow-[var(--shadow-floating)] p-4 animate-fade-in">
+          <p className="text-xs text-[var(--text-secondary)] text-center">
             No institutions found. Please check the name or register your institution first.
           </p>
         </div>

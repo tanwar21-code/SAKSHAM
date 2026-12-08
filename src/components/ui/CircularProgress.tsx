@@ -11,11 +11,11 @@ interface CircularProgressProps {
   glow?: boolean;
 }
 
-function getColor(value: number): string {
-  if (value >= 80) return '#4ADE80';
-  if (value >= 60) return '#22C55E';
-  if (value >= 40) return '#F59E0B';
-  return '#EF4444';
+function getStrokeToken(value: number): string {
+  if (value >= 75) return 'var(--status-success)';
+  if (value >= 50) return 'var(--accent-primary)';
+  if (value >= 35) return 'var(--status-warning)';
+  return 'var(--status-danger)';
 }
 
 function getLevel(value: number): string {
@@ -31,73 +31,63 @@ export default function CircularProgress({
   className = '',
   label = 'Readiness Score',
   showDetails = true,
-  glow = true,
 }: CircularProgressProps) {
   const [animatedValue, setAnimatedValue] = useState(0);
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (animatedValue / 100) * circumference;
-  const color = getColor(value);
+  const clamped = Math.min(100, Math.max(0, animatedValue));
+  const offset = circumference - (clamped / 100) * circumference;
+  const color = getStrokeToken(value);
   const level = getLevel(value);
 
   useEffect(() => {
-    const timer = setTimeout(() => setAnimatedValue(value), 100);
+    const timer = setTimeout(() => setAnimatedValue(value), 80);
     return () => clearTimeout(timer);
   }, [value]);
-
-  const filterId = `neonGlow-${size}-${Math.round(value)}`;
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
       <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="-rotate-90">
-          <defs>
-            <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor={color} floodOpacity="0.75" />
-            </filter>
-            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#4ADE80" />
-              <stop offset="100%" stopColor="#22C55E" />
-            </linearGradient>
-          </defs>
-
-          {/* Dark Background Track */}
+        <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
+          {/* Background Track */}
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="rgba(255, 255, 255, 0.08)"
+            stroke="var(--border-default)"
             strokeWidth={strokeWidth}
           />
 
-          {/* Glowing Animated Progress Arc */}
+          {/* Progress Arc */}
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="url(#ringGrad)"
+            stroke={color}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
-            filter={glow ? `url(#${filterId})` : undefined}
-            className="score-circle transition-all duration-1000 ease-out"
+            className="score-circle"
           />
         </svg>
 
         {/* Center text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            {Math.round(animatedValue)}%
+          <span
+            className="font-mono tabular-nums font-bold text-[var(--text-primary)] tracking-tight"
+            style={{ fontSize: size >= 130 ? '1.75rem' : size >= 100 ? '1.375rem' : '1.125rem' }}
+          >
+            {Math.round(clamped)}%
           </span>
         </div>
       </div>
 
       {showDetails && (
-        <div className="text-center mt-2">
-          {label && <p className="text-xs font-medium text-slate-400">{label}</p>}
+        <div className="text-center mt-2.5">
+          {label && <p className="text-xs font-medium text-[var(--text-secondary)]">{label}</p>}
           <p className="text-xs font-semibold mt-0.5" style={{ color }}>
             {level}
           </p>

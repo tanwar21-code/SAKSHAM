@@ -3,10 +3,15 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Building2, Users, Shield, Phone, LogOut, ChevronRight } from 'lucide-react';
 import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
 
 interface Institution {
-  id: number; institution_name: string; institution_email: string;
-  head_name: string; primary_contact: string; expected_student_count: number;
+  id: number;
+  institution_name: string;
+  institution_email: string;
+  head_name: string;
+  primary_contact: string;
+  expected_student_count: number;
 }
 
 export default function AdminDashboard() {
@@ -18,8 +23,8 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetch('/api/admin/institution')
-      .then(r => r.json())
-      .then(d => {
+      .then((r) => r.json())
+      .then((d) => {
         setInstitution(d.institution);
         setStudentCount(d.studentCount || 0);
         setTeacherCount(d.teacherCount || 0);
@@ -36,103 +41,142 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="max-w-lg mx-auto px-4 pt-6 pb-nav">
-        {[1, 2, 3].map(i => <div key={i} className="h-24 skeleton rounded-2xl mb-3" />)}
+      <div className="space-y-6">
+        <div className="h-10 w-64 skeleton rounded-lg" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 h-72 skeleton rounded-xl" />
+          <div className="lg:col-span-5 h-72 skeleton rounded-xl" />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-lg mx-auto px-4 pt-4 pb-nav stagger-children">
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-6 lg:space-y-8">
+      {/* Header */}
+      <div className="flex items-start sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-400 font-medium">Admin Dashboard</p>
-          <h1 className="text-xl font-bold text-white tracking-tight">{institution?.institution_name || 'Institution'}</h1>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)] mb-1">
+            Admin Dashboard
+          </p>
+          <h1 className="heading-1 text-2xl sm:text-3xl">
+            {institution?.institution_name || 'Institution'}
+          </h1>
         </div>
-        <button
-          onClick={handleLogout}
-          className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors cursor-pointer"
-          title="Sign Out"
-        >
-          <LogOut size={20} />
-        </button>
+        <Button variant="outline" size="sm" onClick={handleLogout}>
+          <LogOut size={15} />
+          <span className="hidden sm:inline">Sign Out</span>
+        </Button>
       </div>
 
-      {/* Institution Info */}
-      <Card className="mb-5">
-        <div className="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-white/[0.06]">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-[#4ADE80]">
-            <Building2 size={18} />
-          </div>
-          <h2 className="text-sm font-bold text-white">Institution Profile</h2>
+      {/* 12-Col Desktop Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Institution Profile Card (7 cols) */}
+        <div className="lg:col-span-7">
+          <Card>
+            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[var(--border-default)]">
+              <div className="w-10 h-10 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
+                <Building2 size={19} />
+              </div>
+              <div>
+                <h2 className="heading-3">Institution Profile</h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Verified institutional registration details
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between gap-4 py-2 border-b border-[var(--border-default)]">
+                <span className="text-[var(--text-secondary)]">Email</span>
+                <span className="font-medium text-[var(--text-primary)] text-right">
+                  {institution?.institution_email}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 py-2 border-b border-[var(--border-default)]">
+                <span className="text-[var(--text-secondary)]">Head of Institution</span>
+                <span className="font-medium text-[var(--text-primary)] text-right">
+                  {institution?.head_name}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 py-2 border-b border-[var(--border-default)]">
+                <span className="text-[var(--text-secondary)]">Primary Contact</span>
+                <span className="font-mono tabular-nums font-medium text-[var(--text-primary)]">
+                  {institution?.primary_contact}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 py-2 border-b border-[var(--border-default)]">
+                <span className="text-[var(--text-secondary)]">Expected Students</span>
+                <span className="font-mono tabular-nums font-medium text-[var(--text-primary)]">
+                  {institution?.expected_student_count}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 py-2 border-b border-[var(--border-default)]">
+                <span className="text-[var(--text-secondary)]">Registered Students</span>
+                <span className="font-mono tabular-nums font-bold text-[var(--status-success)]">
+                  {studentCount}
+                </span>
+              </div>
+              <div className="flex justify-between gap-4 py-2">
+                <span className="text-[var(--text-secondary)]">Registered Teachers</span>
+                <span className="font-mono tabular-nums font-bold text-[var(--accent-primary)]">
+                  {teacherCount}
+                </span>
+              </div>
+            </div>
+          </Card>
         </div>
-        <div className="space-y-2 text-xs">
-          <div className="flex justify-between py-1 border-b border-white/[0.04]">
-            <span className="text-slate-400">Email</span>
-            <span className="font-medium text-white">{institution?.institution_email}</span>
-          </div>
-          <div className="flex justify-between py-1 border-b border-white/[0.04]">
-            <span className="text-slate-400">Head</span>
-            <span className="font-medium text-white">{institution?.head_name}</span>
-          </div>
-          <div className="flex justify-between py-1 border-b border-white/[0.04]">
-            <span className="text-slate-400">Contact</span>
-            <span className="font-medium text-white">{institution?.primary_contact}</span>
-          </div>
-          <div className="flex justify-between py-1 border-b border-white/[0.04]">
-            <span className="text-slate-400">Expected students</span>
-            <span className="font-medium text-white">{institution?.expected_student_count}</span>
-          </div>
-          <div className="flex justify-between py-1 border-b border-white/[0.04]">
-            <span className="text-slate-400">Registered students</span>
-            <span className="font-bold text-[#4ADE80]">{studentCount}</span>
-          </div>
-          <div className="flex justify-between py-1">
-            <span className="text-slate-400">Registered teachers</span>
-            <span className="font-bold text-sky-400">{teacherCount}</span>
-          </div>
+
+        {/* Quick Actions & Overview (5 cols) */}
+        <div className="lg:col-span-5 space-y-4">
+          <Card onClick={() => router.push('/admin/resources')} interactive>
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--status-danger-soft)] text-[var(--status-danger)] flex items-center justify-center shrink-0">
+                <Phone size={19} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">
+                  Emergency Resources
+                </p>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  Manage contacts, local services &amp; helplines
+                </p>
+              </div>
+              <ChevronRight size={16} className="text-[var(--text-muted)] shrink-0" />
+            </div>
+          </Card>
+
+          <Card onClick={() => router.push('/admin/safety-plan')} interactive>
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--status-success-soft)] text-[var(--status-success)] flex items-center justify-center shrink-0">
+                <Shield size={19} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">
+                  Safety &amp; Evacuation Plan
+                </p>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  Set up evacuation routes &amp; assembly zones
+                </p>
+              </div>
+              <ChevronRight size={16} className="text-[var(--text-muted)] shrink-0" />
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[var(--status-info-soft)] text-[var(--status-info)] flex items-center justify-center shrink-0">
+                <Users size={19} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-[var(--text-primary)]">Campus Overview</p>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5 font-mono tabular-nums">
+                  {teacherCount} teachers · {studentCount} students enrolled
+                </p>
+              </div>
+            </div>
+          </Card>
         </div>
-      </Card>
-
-      {/* Quick Actions */}
-      <div className="space-y-2.5">
-        <Card onClick={() => router.push('/admin/resources')} interactive>
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 shrink-0">
-              <Phone size={19} strokeWidth={2.2} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white">Emergency Resources</p>
-              <p className="text-xs text-slate-400">Manage contacts, local services & helplines</p>
-            </div>
-            <ChevronRight size={16} className="text-slate-500 shrink-0" />
-          </div>
-        </Card>
-
-        <Card onClick={() => router.push('/admin/safety-plan')} interactive>
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-[#4ADE80] shrink-0">
-              <Shield size={19} strokeWidth={2.2} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white">Safety & Evacuation Plan</p>
-              <p className="text-xs text-slate-400">Set up evacuation routes & assembly zones</p>
-            </div>
-            <ChevronRight size={16} className="text-slate-500 shrink-0" />
-          </div>
-        </Card>
-
-        <Card>
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
-              <Users size={19} strokeWidth={2.2} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-white">Campus Overview</p>
-              <p className="text-xs text-slate-400">{teacherCount} teachers · {studentCount} students enrolled</p>
-            </div>
-          </div>
-        </Card>
       </div>
     </div>
   );

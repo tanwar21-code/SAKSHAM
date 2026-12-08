@@ -1,10 +1,5 @@
-import BottomNav from '@/components/BottomNav';
+import DashboardShell from '@/components/DashboardShell';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="min-h-screen bg-bg">
-      <div className="pb-nav">{children}</div>
-      <BottomNav role="admin" />
-    </div>
-  );
+  return <DashboardShell role="admin">{children}</DashboardShell>;
 }

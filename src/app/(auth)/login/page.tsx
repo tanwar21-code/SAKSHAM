@@ -2,17 +2,18 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, User, BookOpen, Building2, Eye, EyeOff } from 'lucide-react';
+import { Shield, User, BookOpen, Building2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import InstitutionSearch from '@/components/InstitutionSearch';
+import { ThemeToggle } from '@/components/ThemeProvider';
 
 type LoginRole = 'student' | 'teacher' | 'admin';
 
 const roleTabs: { role: LoginRole; label: string; icon: React.ReactNode }[] = [
-  { role: 'student', label: 'Student', icon: <User size={16} /> },
-  { role: 'teacher', label: 'Teacher', icon: <BookOpen size={16} /> },
-  { role: 'admin', label: 'Admin', icon: <Building2 size={16} /> },
+  { role: 'student', label: 'Student', icon: <User size={15} /> },
+  { role: 'teacher', label: 'Teacher', icon: <BookOpen size={15} /> },
+  { role: 'admin', label: 'Admin', icon: <Building2 size={15} /> },
 ];
 
 const placeholders: Record<LoginRole, string> = {
@@ -64,97 +65,124 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col justify-center px-4 py-8">
-      {/* Header */}
-      <div className="pb-6 text-center">
-        <Link href="/" className="inline-flex items-center gap-2 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[#4ADE80] shadow-[0_0_12px_rgba(74,222,128,0.3)]">
-            <Shield size={20} strokeWidth={2.5} />
-          </div>
-          <span className="text-xl font-extrabold tracking-wider gradient-text">SAKSHAM</span>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
+      {/* Top Bar */}
+      <header className="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between max-w-7xl w-full mx-auto">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Home</span>
         </Link>
-        <h1 className="text-2xl font-black text-white tracking-tight">Welcome back</h1>
-        <p className="text-xs text-slate-400 mt-1">Sign in to continue your disaster readiness journey</p>
-      </div>
+        <ThemeToggle className="!h-9 !w-9" />
+      </header>
 
-      <div className="max-w-md mx-auto w-full bg-[#121723] border border-white/10 rounded-3xl p-6 shadow-2xl">
-        {/* Role Tabs */}
-        <div className="flex bg-[#0d121c] border border-white/[0.08] rounded-2xl p-1 mb-6">
-          {roleTabs.map((tab) => (
-            <button
-              key={tab.role}
-              onClick={() => { setRole(tab.role); setError(''); setIdentifier(''); }}
-              className={`
-                flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl
-                text-xs font-bold transition-all duration-200 min-h-[42px] cursor-pointer
-                ${role === tab.role
-                  ? 'bg-[#22C55E] text-slate-950 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
-                  : 'text-slate-400 hover:text-white'
-                }
-              `}
-            >
-              {tab.icon}
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {role === 'admin' ? (
-            <InstitutionSearch
-              value={identifier}
-              onSelect={(inst) => setIdentifier(inst.institution_name)}
-              onQueryChange={setIdentifier}
-            />
-          ) : (
-            <Input
-              label={identifierLabels[role]}
-              placeholder={placeholders[role]}
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              required
-              autoComplete={role === 'student' ? 'username' : 'email'}
-            />
-          )}
-
-          <div className="relative">
-            <Input
-              label="Password"
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-[34px] text-slate-400 hover:text-white p-1 min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
+      <div className="flex-1 flex flex-col justify-center px-4 sm:px-6 py-8">
+        <div className="max-w-md mx-auto w-full">
+          {/* Header */}
+          <div className="text-center mb-6">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-[var(--accent-primary)] text-white flex items-center justify-center">
+                <Shield size={19} strokeWidth={2.2} />
+              </div>
+              <span className="text-lg font-bold tracking-tight text-[var(--text-primary)]">SAKSHAM</span>
+            </Link>
+            <h1 className="heading-2 text-2xl font-bold text-[var(--text-primary)]">Welcome back</h1>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">
+              Sign in to continue your disaster readiness journey
+            </p>
           </div>
 
-          {error && (
-            <div className="bg-rose-500/15 text-rose-300 text-xs p-3 rounded-xl border border-rose-500/30 animate-shake">
-              {error}
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl p-5 sm:p-6">
+            {/* Role Tabs */}
+            <div className="flex bg-[var(--bg-subtle)] border border-[var(--border-default)] rounded-lg p-1 mb-6 gap-1">
+              {roleTabs.map((tab) => (
+                <button
+                  key={tab.role}
+                  type="button"
+                  onClick={() => {
+                    setRole(tab.role);
+                    setError('');
+                    setIdentifier('');
+                  }}
+                  className={`
+                    flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md
+                    text-xs font-semibold transition-colors duration-150 min-h-[38px] cursor-pointer
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]
+                    ${
+                      role === tab.role
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }
+                  `}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              ))}
             </div>
-          )}
 
-          <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
-            Sign In
-          </Button>
-        </form>
+            {/* Login Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {role === 'admin' ? (
+                <InstitutionSearch
+                  value={identifier}
+                  onSelect={(inst) => setIdentifier(inst.institution_name)}
+                  onQueryChange={setIdentifier}
+                />
+              ) : (
+                <Input
+                  label={identifierLabels[role]}
+                  placeholder={placeholders[role]}
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  required
+                  autoComplete={role === 'student' ? 'username' : 'email'}
+                />
+              )}
 
-        <div className="mt-6 text-center pt-4 border-t border-white/[0.08]">
-          <p className="text-xs text-slate-400">
-            Don&apos;t have an account?{' '}
-            <Link href="/register" className="text-[#4ADE80] font-bold hover:underline">
-              Register here
-            </Link>
-          </p>
+              <div className="relative">
+                <Input
+                  label="Password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                  className="pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-1.5 bottom-[3px] text-[var(--text-muted)] hover:text-[var(--text-primary)] p-2 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer rounded-md"
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+
+              {error && (
+                <div className="bg-[var(--status-danger-soft)] text-[var(--status-danger)] text-xs font-medium p-3 rounded-lg border border-[var(--status-danger-border)] animate-shake">
+                  {error}
+                </div>
+              )}
+
+              <Button type="submit" fullWidth loading={loading} size="lg" className="mt-2">
+                Sign In
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center pt-4 border-t border-[var(--border-default)]">
+              <p className="text-xs text-[var(--text-secondary)]">
+                Don&apos;t have an account?{' '}
+                <Link href="/register" className="text-[var(--accent-primary)] font-semibold hover:underline">
+                  Register here
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

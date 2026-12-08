@@ -1,44 +1,47 @@
 'use client';
 import React from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Home, BookOpen, Activity, AlertTriangle, User, Users, ClipboardList, ShieldAlert } from 'lucide-react';
+import { Home, BookOpen, Activity, AlertTriangle, User, Users, ClipboardList, ShieldAlert, Building2 } from 'lucide-react';
 
-interface NavItem {
+export interface NavItem {
   label: string;
   icon: React.ReactNode;
   href: string;
+  isDanger?: boolean;
 }
 
-interface BottomNavProps {
-  role: 'student' | 'teacher' | 'admin';
-}
+export type UserRole = 'student' | 'teacher' | 'admin';
 
-const studentNav: NavItem[] = [
-  { label: 'Home', icon: <Home size={20} strokeWidth={2.2} />, href: '/student' },
-  { label: 'Learn', icon: <BookOpen size={20} strokeWidth={2.2} />, href: '/student/learn' },
-  { label: 'Drills', icon: <Activity size={20} strokeWidth={2.2} />, href: '/student/practice' },
-  { label: 'Resources', icon: <AlertTriangle size={20} strokeWidth={2.2} />, href: '/student/resources' },
-  { label: 'Profile', icon: <User size={20} strokeWidth={2.2} />, href: '/student/profile' },
+export const studentNav: NavItem[] = [
+  { label: 'Home', icon: <Home size={19} strokeWidth={2} />, href: '/student' },
+  { label: 'Learn', icon: <BookOpen size={19} strokeWidth={2} />, href: '/student/learn' },
+  { label: 'Practice', icon: <Activity size={19} strokeWidth={2} />, href: '/student/practice' },
+  { label: 'Resources', icon: <AlertTriangle size={19} strokeWidth={2} />, href: '/student/resources' },
+  { label: 'Profile', icon: <User size={19} strokeWidth={2} />, href: '/student/profile' },
 ];
 
-const teacherNav: NavItem[] = [
-  { label: 'Dashboard', icon: <Home size={20} strokeWidth={2.2} />, href: '/teacher' },
-  { label: 'Students', icon: <Users size={20} strokeWidth={2.2} />, href: '/teacher/students' },
-  { label: 'Quizzes', icon: <ClipboardList size={20} strokeWidth={2.2} />, href: '/teacher/quizzes' },
-  { label: 'Scenarios', icon: <Activity size={20} strokeWidth={2.2} />, href: '/teacher/scenarios' },
-  { label: 'Emergency', icon: <ShieldAlert size={20} strokeWidth={2.2} />, href: '/emergency' },
+export const teacherNav: NavItem[] = [
+  { label: 'Dashboard', icon: <Home size={19} strokeWidth={2} />, href: '/teacher' },
+  { label: 'Classes', icon: <Building2 size={19} strokeWidth={2} />, href: '/teacher/classes' },
+  { label: 'Students', icon: <Users size={19} strokeWidth={2} />, href: '/teacher/students' },
+  { label: 'Quizzes', icon: <ClipboardList size={19} strokeWidth={2} />, href: '/teacher/quizzes' },
+  { label: 'Scenarios', icon: <Activity size={19} strokeWidth={2} />, href: '/teacher/scenarios' },
 ];
 
-const adminNav: NavItem[] = [
-  { label: 'Home', icon: <Home size={20} strokeWidth={2.2} />, href: '/admin' },
-  { label: 'Resources', icon: <BookOpen size={20} strokeWidth={2.2} />, href: '/admin/resources' },
-  { label: 'Safety', icon: <Activity size={20} strokeWidth={2.2} />, href: '/admin/safety-plan' },
-  { label: 'Emergency', icon: <ShieldAlert size={20} strokeWidth={2.2} />, href: '/emergency' },
+export const adminNav: NavItem[] = [
+  { label: 'Overview', icon: <Home size={19} strokeWidth={2} />, href: '/admin' },
+  { label: 'Resources', icon: <BookOpen size={19} strokeWidth={2} />, href: '/admin/resources' },
+  { label: 'Safety Plan', icon: <Activity size={19} strokeWidth={2} />, href: '/admin/safety-plan' },
+  { label: 'Emergency', icon: <ShieldAlert size={19} strokeWidth={2} />, href: '/emergency', isDanger: true },
 ];
 
-const navMap = { student: studentNav, teacher: teacherNav, admin: adminNav };
+const navMap: Record<UserRole, NavItem[]> = {
+  student: studentNav,
+  teacher: teacherNav,
+  admin: adminNav,
+};
 
-export default function BottomNav({ role }: BottomNavProps) {
+export default function BottomNav({ role }: { role: UserRole }) {
   const pathname = usePathname();
   const router = useRouter();
   const items = navMap[role];
@@ -46,38 +49,41 @@ export default function BottomNav({ role }: BottomNavProps) {
   if (hideNav) return null;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 glass-dock">
-      <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">
+    <nav
+      aria-label="Mobile navigation"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 surface-dock"
+    >
+      <div className="flex items-center justify-around h-16 max-w-xl mx-auto px-2">
         {items.map((item) => {
-          const isActive = pathname === item.href ||
-            (item.href !== `/${role}` && pathname.startsWith(item.href));
+          const isActive =
+            pathname === item.href ||
+            (item.href !== `/${role}` && item.href !== '/emergency' && pathname.startsWith(item.href));
+
           return (
             <button
               key={item.href}
+              type="button"
               onClick={() => router.push(item.href)}
               className={`
                 relative flex flex-col items-center justify-center gap-1
-                w-16 h-full transition-all duration-200
-                min-h-[48px] touch-manipulation cursor-pointer
-                ${isActive
-                  ? 'text-[#4ADE80] font-semibold'
-                  : 'text-slate-400 hover:text-slate-200'
+                flex-1 max-w-[84px] h-12 rounded-lg transition-colors duration-150 ease-out
+                touch-manipulation cursor-pointer
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]
+                ${
+                  isActive
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                    : item.isDanger
+                      ? 'text-[var(--status-danger)] hover:bg-[var(--status-danger-soft)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                 }
               `}
             >
-              {/* Active subtle glowing indicator */}
-              {isActive && (
-                <span className="absolute top-1.5 w-7 h-1 rounded-full bg-[#4ADE80] shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
-              )}
-              <div className={`transition-transform duration-200 ${isActive ? 'scale-110 drop-shadow-[0_0_6px_rgba(74,222,128,0.5)] mt-1' : ''}`}>
-                {item.icon}
-              </div>
-              <span className="text-[10px] tracking-tight">{item.label}</span>
+              {item.icon}
+              <span className="text-[11px] leading-none tracking-tight">{item.label}</span>
             </button>
           );
         })}
       </div>
-      {/* Safe area spacer */}
       <div className="h-[env(safe-area-inset-bottom)]" />
     </nav>
   );

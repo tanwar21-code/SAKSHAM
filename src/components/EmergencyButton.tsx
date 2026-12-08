@@ -8,17 +8,20 @@ export default function EmergencyButton() {
 
   return (
     <button
+      type="button"
       onClick={() => router.push('/emergency')}
-      className="fixed bottom-20 right-4 z-30 w-13 h-13 rounded-full
-        bg-gradient-to-br from-rose-500 to-red-600 text-white
-        shadow-[0_0_20px_rgba(239,68,68,0.5)] border border-rose-400/40
-        flex items-center justify-center
-        animate-pulse-glow touch-manipulation cursor-pointer
-        active:scale-95 transition-transform"
+      className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-30 h-12 px-4 rounded-full
+        bg-[var(--status-danger)] text-white font-semibold text-xs
+        shadow-[var(--shadow-floating)] border border-white/15
+        flex items-center gap-2
+        hover:opacity-95 active:opacity-90
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--status-danger)] focus-visible:ring-offset-2
+        touch-manipulation cursor-pointer transition-opacity duration-150"
       aria-label="Emergency Mode"
       title="Emergency Mode"
     >
-      <AlertTriangle size={22} className="drop-shadow-sm" />
+      <AlertTriangle size={16} />
+      <span className="hidden sm:inline">Emergency Mode</span>
     </button>
   );
 }

@@ -10,9 +10,9 @@ interface CardProps {
 
 const paddings = {
   none: '',
-  sm: 'p-3',
-  md: 'p-4',
-  lg: 'p-5',
+  sm: 'p-4',
+  md: 'p-5 lg:p-6',
+  lg: 'p-6 lg:p-8',
 };
 
 export default function Card({
@@ -23,13 +23,19 @@ export default function Card({
   padding = 'md',
 }: CardProps) {
   const Component = onClick ? 'button' : 'div';
+  const isClickable = interactive || Boolean(onClick);
+
   return (
     <Component
+      type={onClick ? 'button' : undefined}
       className={`
-        relative rounded-2xl border border-white/[0.08] bg-[#121723] text-slate-100 text-left
-        transition-all duration-200
+        relative rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-left w-full
         ${paddings[padding]}
-        ${interactive || onClick ? 'card-interactive cursor-pointer active:scale-[0.98] hover:border-white/20 hover:bg-[#151c2b]' : ''}
+        ${
+          isClickable
+            ? 'card-interactive cursor-pointer hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]'
+            : ''
+        }
         ${className}
       `}
       onClick={onClick}
